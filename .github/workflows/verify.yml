@@ -1,0 +1,38 @@
+name: Verify
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+          persist-credentials: false
+      - name: Verify pinned common and installer copies
+        run: |
+          test "$(git config -f .gitmodules --get submodule.runtime-common.url)" = https://github.com/modoforge/runtime-common.git
+          test "$(git ls-tree HEAD runtime-common | cut -d' ' -f1)" = 160000
+          test "$(git rev-parse HEAD:runtime-common)" = "$(git -C runtime-common rev-parse HEAD)"
+          for runtime in runtimes/*/; do test -f "${runtime}scripts/install-common.sh"; done
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install test and build dependencies
+        run: python -m pip install pytest numpy fastapi pydantic 'httpx<0.29' httpx2 uvicorn huggingface-hub python-multipart requests pillow pyyaml psutil hatchling
+      - run: python runtime-common/scripts/sync_packages.py . --check
+      - name: Run each runtime test suite
+        run: |
+          for runtime in runtimes/*/; do
+            (cd "$runtime" && PYTHONPATH=src python -m pytest -q tests)
+          done
+      - name: Build and smoke-test each standalone wheel
+        run: |
+          for runtime in runtimes/*/; do
+            dest=$(mktemp -d)
+            (cd "$runtime" && python -m hatchling build -t wheel -d "$dest")
+            python -m venv "$dest/env"
+            "$dest/env/bin/pip" install --no-deps "$dest"/*.whl
+            (cd "$dest" && env/bin/python -I -c 'import modoforge_runtime_protocol, modoforge_runtime_common, modoforge_runtime_server_common')
+          done

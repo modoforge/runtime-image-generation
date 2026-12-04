@@ -1,0 +1,1272 @@
+{
+  "default_model": "qwen-image-2.1-turbo",
+  "features": {
+    "composable_lora_limit": 4,
+    "distilled_models_fix_sampler": true,
+    "max_edit_input_images": 10,
+    "supported_aspect_ratios": [
+      "1:1",
+      "4:3",
+      "3:4",
+      "3:2",
+      "2:3",
+      "16:9",
+      "9:16"
+    ],
+    "supported_modes": [
+      "text_to_image",
+      "image_edit"
+    ],
+    "supported_resolution_tiers": [
+      "1K",
+      "2K"
+    ],
+    "supports_batch_editing": false,
+    "supports_batch_submit": false,
+    "supports_callback": false,
+    "supports_edit_bbox": false,
+    "supports_edit_mask": false,
+    "supports_editing": true,
+    "supports_guidance_scale": true,
+    "supports_inference_steps": true,
+    "supports_lora": true,
+    "supports_negative_prompt": true,
+    "supports_prompt_enhancer": true,
+    "supports_reference_images": true,
+    "supports_seed": true,
+    "supports_transparent_background": true
+  },
+  "kind": "image-generation",
+  "provider": "qwen-image-2.1",
+  "sampler": {
+    "base_default_steps": 40,
+    "distilled_steps": 8,
+    "kind": "model"
+  },
+  "server": {
+    "default_concurrency": 1,
+    "protocol": "image-generation-v1",
+    "supports_generation_cancellation": true,
+    "supports_sessions": false,
+    "transport_scope": "local-filesystem"
+  },
+  "supported_components": [
+    {
+      "format": "diffusers",
+      "id": "transformer-2.1-bf16",
+      "kind": "transformer",
+      "license": "Qwen-Research-License",
+      "memory": {
+        "activation_per_pixel": 1300,
+        "block_mib": 417,
+        "blocks": 32,
+        "condition_per_pixel": 3200,
+        "edit_prompt_mib": 512,
+        "stack_mib": 13313,
+        "trunk_mib": 260
+      },
+      "memory_plans": [
+        "resident",
+        "staged",
+        "streamed"
+      ],
+      "precision": "bf16",
+      "size_gb": 14.2,
+      "sources": [
+        {
+          "files": [
+            "config.json",
+            "diffusion_pytorch_model.safetensors.index.json",
+            "diffusion_pytorch_model-00001-of-00002.safetensors",
+            "diffusion_pytorch_model-00002-of-00002.safetensors"
+          ],
+          "repo": "Qwen/Qwen-Image-2.1",
+          "revision": "d26bb61231c349cf6b7896fa83353113880e1ba3",
+          "subfolder": "transformer"
+        }
+      ],
+      "workflow": "base"
+    },
+    {
+      "format": "comfy",
+      "id": "transformer-2.1-int8",
+      "kind": "transformer",
+      "license": "Qwen-Research-License",
+      "memory": {
+        "activation_per_pixel": 1300,
+        "block_mib": 209,
+        "blocks": 32,
+        "condition_per_pixel": 3200,
+        "edit_prompt_mib": 512,
+        "stack_mib": 6662,
+        "trunk_mib": 260
+      },
+      "memory_plans": [
+        "resident",
+        "staged",
+        "streamed"
+      ],
+      "precision": "int8",
+      "quantization": "int8_convrot",
+      "size_gb": 7.3,
+      "sources": [
+        {
+          "files": [
+            "qwen_image_2.1_int8_convrot.safetensors"
+          ],
+          "repo": "Comfy-Org/Qwen-Image-2.1",
+          "revision": "aacf31a6d48e707f352ecba714cee0680da3479b",
+          "subfolder": "diffusion_models"
+        },
+        {
+          "files": [
+            "config.json"
+          ],
+          "repo": "Qwen/Qwen-Image-2.1",
+          "revision": "d26bb61231c349cf6b7896fa83353113880e1ba3",
+          "subfolder": "transformer"
+        }
+      ],
+      "workflow": "base"
+    },
+    {
+      "format": "comfy",
+      "id": "transformer-2.1-nvfp4",
+      "kind": "transformer",
+      "license": "Qwen-Research-License",
+      "memory": {
+        "activation_per_pixel": 1300,
+        "block_mib": 118,
+        "blocks": 32,
+        "condition_per_pixel": 3200,
+        "edit_prompt_mib": 512,
+        "stack_mib": 3745,
+        "trunk_mib": 260
+      },
+      "memory_plans": [
+        "resident",
+        "staged",
+        "streamed"
+      ],
+      "precision": "nvfp4",
+      "quantization": "nvfp4",
+      "size_gb": 4.2,
+      "sources": [
+        {
+          "files": [
+            "qwen_image_2.1_nvfp4.safetensors"
+          ],
+          "repo": "pottokao/Qwen-Image-2.1-DiT-NVFP4-ComfyUI",
+          "revision": "38cf3d16ec9ddab482d95e9a91e0d729125a28db",
+          "subfolder": ""
+        },
+        {
+          "files": [
+            "config.json"
+          ],
+          "repo": "Qwen/Qwen-Image-2.1",
+          "revision": "d26bb61231c349cf6b7896fa83353113880e1ba3",
+          "subfolder": "transformer"
+        }
+      ],
+      "workflow": "base"
+    },
+    {
+      "format": "comfy",
+      "id": "transformer-2.1-nvfp4-t3",
+      "kind": "transformer",
+      "license": "Qwen-Research-License",
+      "memory": {
+        "activation_per_pixel": 1300,
+        "block_mib": 215,
+        "blocks": 32,
+        "condition_per_pixel": 3200,
+        "edit_prompt_mib": 512,
+        "stack_mib": 4525,
+        "trunk_mib": 260
+      },
+      "memory_plans": [
+        "resident",
+        "staged",
+        "streamed"
+      ],
+      "precision": "nvfp4-t3",
+      "quantization": "nvfp4+mxfp8",
+      "size_gb": 5.0,
+      "sources": [
+        {
+          "files": [
+            "qwen_image_2.1_nvfp4_T3.safetensors"
+          ],
+          "repo": "pottokao/Qwen-Image-2.1-DiT-NVFP4-ComfyUI",
+          "revision": "38cf3d16ec9ddab482d95e9a91e0d729125a28db",
+          "subfolder": ""
+        },
+        {
+          "files": [
+            "config.json"
+          ],
+          "repo": "Qwen/Qwen-Image-2.1",
+          "revision": "d26bb61231c349cf6b7896fa83353113880e1ba3",
+          "subfolder": "transformer"
+        }
+      ],
+      "workflow": "base"
+    },
+    {
+      "format": "diffusers",
+      "id": "transformer-2.1-turbo-bf16",
+      "kind": "transformer",
+      "license": "Qwen-Research-License",
+      "memory": {
+        "activation_per_pixel": 1300,
+        "block_mib": 417,
+        "blocks": 32,
+        "condition_per_pixel": 3200,
+        "edit_prompt_mib": 512,
+        "stack_mib": 13313,
+        "trunk_mib": 260
+      },
+      "memory_plans": [
+        "resident",
+        "staged",
+        "streamed"
+      ],
+      "precision": "bf16",
+      "size_gb": 14.2,
+      "sources": [
+        {
+          "files": [
+            "config.json",
+            "diffusion_pytorch_model.safetensors.index.json",
+            "diffusion_pytorch_model-00001-of-00002.safetensors",
+            "diffusion_pytorch_model-00002-of-00002.safetensors"
+          ],
+          "repo": "Qwen/Qwen-Image-2.1-Turbo",
+          "revision": "fc13ba1986fcb905854dc8de2f52eee395f49b5b",
+          "subfolder": "transformer"
+        }
+      ],
+      "workflow": "turbo"
+    },
+    {
+      "format": "comfy",
+      "id": "transformer-2.1-turbo-int8",
+      "kind": "transformer",
+      "license": "Qwen-Research-License",
+      "memory": {
+        "activation_per_pixel": 1300,
+        "block_mib": 209,
+        "blocks": 32,
+        "condition_per_pixel": 3200,
+        "edit_prompt_mib": 512,
+        "stack_mib": 6662,
+        "trunk_mib": 260
+      },
+      "memory_plans": [
+        "resident",
+        "staged",
+        "streamed"
+      ],
+      "precision": "int8",
+      "quantization": "int8_convrot",
+      "size_gb": 7.3,
+      "sources": [
+        {
+          "files": [
+            "qwen_image_2.1_turbo_int8_convrot.safetensors"
+          ],
+          "repo": "Comfy-Org/Qwen-Image-2.1",
+          "revision": "aacf31a6d48e707f352ecba714cee0680da3479b",
+          "subfolder": "diffusion_models"
+        },
+        {
+          "files": [
+            "config.json"
+          ],
+          "repo": "Qwen/Qwen-Image-2.1-Turbo",
+          "revision": "fc13ba1986fcb905854dc8de2f52eee395f49b5b",
+          "subfolder": "transformer"
+        }
+      ],
+      "workflow": "turbo"
+    },
+    {
+      "format": "diffusers",
+      "id": "text_encoder-qwen3vl8b-bf16",
+      "kind": "text_encoder",
+      "license": "Apache-2.0",
+      "memory": {
+        "activation_mib": 1024,
+        "block_mib": 369,
+        "blocks": 36,
+        "stack_mib": 13249,
+        "trunk_mib": 3474,
+        "vision_per_pixel": 1200
+      },
+      "memory_plans": [
+        "resident",
+        "staged",
+        "streamed"
+      ],
+      "precision": "bf16",
+      "size_gb": 17.5,
+      "sources": [
+        {
+          "files": [
+            "config.json",
+            "generation_config.json",
+            "model.safetensors.index.json",
+            "model-00001-of-00004.safetensors",
+            "model-00002-of-00004.safetensors",
+            "model-00003-of-00004.safetensors",
+            "model-00004-of-00004.safetensors"
+          ],
+          "repo": "Qwen/Qwen-Image-2.1",
+          "revision": "d26bb61231c349cf6b7896fa83353113880e1ba3",
+          "subfolder": "text_encoder"
+        }
+      ],
+      "variant": "official"
+    },
+    {
+      "format": "comfy",
+      "id": "text_encoder-qwen3vl8b-int8",
+      "kind": "text_encoder",
+      "license": "Apache-2.0",
+      "memory": {
+        "activation_mib": 1024,
+        "block_mib": 185,
+        "blocks": 36,
+        "stack_mib": 6630,
+        "trunk_mib": 2881,
+        "vision_per_pixel": 1200
+      },
+      "memory_plans": [
+        "resident",
+        "staged",
+        "streamed"
+      ],
+      "precision": "int8",
+      "quantization": "int8_convrot",
+      "size_gb": 9.4,
+      "sources": [
+        {
+          "files": [
+            "qwen3vl_8b_int8_convrot.safetensors"
+          ],
+          "repo": "Comfy-Org/Qwen-Image-2.1",
+          "revision": "aacf31a6d48e707f352ecba714cee0680da3479b",
+          "subfolder": "text_encoders"
+        },
+        {
+          "files": [
+            "config.json",
+            "generation_config.json"
+          ],
+          "repo": "Qwen/Qwen-Image-2.1",
+          "revision": "d26bb61231c349cf6b7896fa83353113880e1ba3",
+          "subfolder": "text_encoder"
+        }
+      ],
+      "variant": "official"
+    },
+    {
+      "format": "comfy",
+      "id": "text_encoder-qwen3vl8b-w4a8",
+      "kind": "text_encoder",
+      "license": "Apache-2.0",
+      "memory": {
+        "activation_mib": 1024,
+        "block_mib": 104,
+        "blocks": 36,
+        "stack_mib": 3732,
+        "trunk_mib": 2881,
+        "vision_per_pixel": 1200
+      },
+      "memory_plans": [
+        "resident",
+        "staged",
+        "streamed"
+      ],
+      "precision": "w4a8",
+      "quantization": "w4a8",
+      "size_gb": 6.3,
+      "sources": [
+        {
+          "files": [
+            "qwen3vl_8b_w4a8.safetensors"
+          ],
+          "repo": "Comfy-Org/Qwen-Image-2.1",
+          "revision": "aacf31a6d48e707f352ecba714cee0680da3479b",
+          "subfolder": "text_encoders"
+        },
+        {
+          "files": [
+            "config.json",
+            "generation_config.json"
+          ],
+          "repo": "Qwen/Qwen-Image-2.1",
+          "revision": "d26bb61231c349cf6b7896fa83353113880e1ba3",
+          "subfolder": "text_encoder"
+        }
+      ],
+      "variant": "official"
+    },
+    {
+      "format": "diffusers",
+      "id": "text_encoder-heretic-bf16",
+      "kind": "text_encoder",
+      "license": "Apache-2.0",
+      "memory": {
+        "activation_mib": 1024,
+        "block_mib": 369,
+        "blocks": 36,
+        "stack_mib": 13249,
+        "trunk_mib": 3474,
+        "vision_per_pixel": 1200
+      },
+      "memory_plans": [
+        "resident",
+        "staged",
+        "streamed"
+      ],
+      "precision": "bf16",
+      "size_gb": 17.5,
+      "sources": [
+        {
+          "files": [
+            "config.json",
+            "generation_config.json",
+            "model.safetensors.index.json",
+            "model-00001-of-00004.safetensors",
+            "model-00002-of-00004.safetensors",
+            "model-00003-of-00004.safetensors",
+            "model-00004-of-00004.safetensors",
+            "LICENSE",
+            "NOTICE",
+            "chat_template.jinja",
+            "processor_config.json",
+            "tokenizer.json",
+            "tokenizer_config.json"
+          ],
+          "repo": "pottokao/Qwen-Image-2.1-Text-Encoder-Heretic",
+          "revision": "047e54342fc4bfcd2addd54049db9c90bb74731e",
+          "subfolder": ""
+        }
+      ],
+      "variant": "heretic"
+    },
+    {
+      "format": "comfy",
+      "id": "text_encoder-heretic-int8",
+      "kind": "text_encoder",
+      "license": "Apache-2.0",
+      "memory": {
+        "activation_mib": 1024,
+        "block_mib": 185,
+        "blocks": 36,
+        "stack_mib": 6630,
+        "trunk_mib": 2881,
+        "vision_per_pixel": 1200
+      },
+      "memory_plans": [
+        "resident",
+        "staged",
+        "streamed"
+      ],
+      "precision": "int8",
+      "quantization": "int8_convrot",
+      "size_gb": 9.4,
+      "sources": [
+        {
+          "files": [
+            "qwen3vl_8b_int8_convrot_heretic.safetensors"
+          ],
+          "repo": "pottokao/Qwen-Image-2.1-Text-Encoder-Heretic-int8-convrot",
+          "revision": "033b4bf23f8816b22c065309bc9b349953193978",
+          "subfolder": ""
+        },
+        {
+          "files": [
+            "config.json",
+            "generation_config.json",
+            "LICENSE",
+            "NOTICE"
+          ],
+          "repo": "pottokao/Qwen-Image-2.1-Text-Encoder-Heretic",
+          "revision": "047e54342fc4bfcd2addd54049db9c90bb74731e",
+          "subfolder": ""
+        }
+      ],
+      "variant": "heretic"
+    },
+    {
+      "format": "comfy",
+      "id": "text_encoder-heretic-w4a8",
+      "kind": "text_encoder",
+      "license": "Apache-2.0",
+      "memory": {
+        "activation_mib": 1024,
+        "block_mib": 104,
+        "blocks": 36,
+        "stack_mib": 3732,
+        "trunk_mib": 2881,
+        "vision_per_pixel": 1200
+      },
+      "memory_plans": [
+        "resident",
+        "staged",
+        "streamed"
+      ],
+      "precision": "w4a8",
+      "quantization": "w4a8",
+      "size_gb": 6.3,
+      "sources": [
+        {
+          "files": [
+            "qwen3vl_8b_w4a8_heretic.safetensors"
+          ],
+          "repo": "pottokao/Qwen-Image-2.1-Text-Encoder-Heretic-W4A8",
+          "revision": "a124d2d22da021263a15288a9853a262dda7b5ba",
+          "subfolder": ""
+        },
+        {
+          "files": [
+            "config.json",
+            "generation_config.json",
+            "LICENSE",
+            "NOTICE"
+          ],
+          "repo": "pottokao/Qwen-Image-2.1-Text-Encoder-Heretic",
+          "revision": "047e54342fc4bfcd2addd54049db9c90bb74731e",
+          "subfolder": ""
+        }
+      ],
+      "variant": "heretic"
+    },
+    {
+      "format": "comfy",
+      "id": "text_encoder-heretic-nvfp4",
+      "kind": "text_encoder",
+      "license": "Apache-2.0",
+      "memory": {
+        "activation_mib": 1024,
+        "block_mib": 104,
+        "blocks": 36,
+        "stack_mib": 3727,
+        "trunk_mib": 2881,
+        "vision_per_pixel": 1200
+      },
+      "memory_plans": [
+        "resident",
+        "staged",
+        "streamed"
+      ],
+      "precision": "nvfp4",
+      "quantization": "nvfp4",
+      "size_gb": 6.3,
+      "sources": [
+        {
+          "files": [
+            "qwen3vl_8b_nvfp4_heretic.safetensors"
+          ],
+          "repo": "pottokao/Qwen-Image-2.1-Text-Encoder-Heretic-NVFP4",
+          "revision": "c50e4a9aa91b0589e9efd636427ff7632fad5a55",
+          "subfolder": ""
+        },
+        {
+          "files": [
+            "config.json",
+            "generation_config.json",
+            "LICENSE",
+            "NOTICE"
+          ],
+          "repo": "pottokao/Qwen-Image-2.1-Text-Encoder-Heretic",
+          "revision": "047e54342fc4bfcd2addd54049db9c90bb74731e",
+          "subfolder": ""
+        }
+      ],
+      "variant": "heretic"
+    },
+    {
+      "format": "diffusers",
+      "id": "vae",
+      "kind": "vae",
+      "license": "Qwen-Research-License",
+      "memory": {
+        "activation_per_pixel": 8400,
+        "mib": 645,
+        "tile_sides": [
+          1024,
+          512,
+          256
+        ]
+      },
+      "memory_plans": [
+        "resident",
+        "staged"
+      ],
+      "size_gb": 1.4,
+      "sources": [
+        {
+          "files": [
+            "config.json",
+            "diffusion_pytorch_model.safetensors"
+          ],
+          "repo": "Qwen/Qwen-Image-2.1",
+          "revision": "d26bb61231c349cf6b7896fa83353113880e1ba3",
+          "subfolder": "vae"
+        }
+      ]
+    },
+    {
+      "format": "diffusers",
+      "id": "vae-turbo",
+      "kind": "vae",
+      "license": "Qwen-Research-License",
+      "memory": {
+        "activation_per_pixel": 8400,
+        "mib": 645,
+        "tile_sides": [
+          1024,
+          512,
+          256
+        ]
+      },
+      "memory_plans": [
+        "resident",
+        "staged"
+      ],
+      "size_gb": 0.7,
+      "sources": [
+        {
+          "files": [
+            "config.json",
+            "diffusion_pytorch_model.safetensors"
+          ],
+          "repo": "Qwen/Qwen-Image-2.1-Turbo",
+          "revision": "fc13ba1986fcb905854dc8de2f52eee395f49b5b",
+          "subfolder": "vae"
+        }
+      ]
+    },
+    {
+      "format": "diffusers",
+      "id": "processor",
+      "kind": "processor",
+      "license": "Qwen-Research-License",
+      "sources": [
+        {
+          "files": [
+            "added_tokens.json",
+            "chat_template.jinja",
+            "merges.txt",
+            "preprocessor_config.json",
+            "special_tokens_map.json",
+            "tokenizer.json",
+            "tokenizer_config.json",
+            "video_preprocessor_config.json",
+            "vocab.json"
+          ],
+          "repo": "Qwen/Qwen-Image-2.1",
+          "revision": "d26bb61231c349cf6b7896fa83353113880e1ba3",
+          "subfolder": "processor"
+        }
+      ]
+    },
+    {
+      "format": "diffusers",
+      "id": "processor-turbo",
+      "kind": "processor",
+      "license": "Qwen-Research-License",
+      "sources": [
+        {
+          "files": [
+            "chat_template.jinja",
+            "processor_config.json",
+            "tokenizer.json",
+            "tokenizer_config.json"
+          ],
+          "repo": "Qwen/Qwen-Image-2.1-Turbo",
+          "revision": "fc13ba1986fcb905854dc8de2f52eee395f49b5b",
+          "subfolder": "processor"
+        }
+      ]
+    },
+    {
+      "format": "diffusers",
+      "id": "scheduler",
+      "kind": "scheduler",
+      "license": "Qwen-Research-License",
+      "sources": [
+        {
+          "files": [
+            "scheduler_config.json"
+          ],
+          "repo": "Qwen/Qwen-Image-2.1",
+          "revision": "d26bb61231c349cf6b7896fa83353113880e1ba3",
+          "subfolder": "scheduler"
+        }
+      ]
+    },
+    {
+      "format": "diffusers",
+      "id": "scheduler-turbo",
+      "kind": "scheduler",
+      "license": "Qwen-Research-License",
+      "sources": [
+        {
+          "files": [
+            "scheduler_config.json"
+          ],
+          "repo": "Qwen/Qwen-Image-2.1-Turbo",
+          "revision": "fc13ba1986fcb905854dc8de2f52eee395f49b5b",
+          "subfolder": "scheduler"
+        }
+      ]
+    },
+    {
+      "format": "diffusers",
+      "id": "pipeline-index-2.1",
+      "kind": "pipeline_index",
+      "license": "Qwen-Research-License",
+      "sources": [
+        {
+          "files": [
+            "model_index.json",
+            "LICENSE"
+          ],
+          "repo": "Qwen/Qwen-Image-2.1",
+          "revision": "d26bb61231c349cf6b7896fa83353113880e1ba3",
+          "subfolder": ""
+        }
+      ]
+    },
+    {
+      "format": "diffusers",
+      "id": "pipeline-index-turbo",
+      "kind": "pipeline_index",
+      "license": "Qwen-Research-License",
+      "sources": [
+        {
+          "files": [
+            "model_index.json",
+            "LICENSE"
+          ],
+          "repo": "Qwen/Qwen-Image-2.1-Turbo",
+          "revision": "fc13ba1986fcb905854dc8de2f52eee395f49b5b",
+          "subfolder": ""
+        }
+      ]
+    },
+    {
+      "format": "comfy",
+      "id": "prompt_rewriter-pe-t2i-int8",
+      "kind": "prompt_rewriter",
+      "license": "Qwen-Research-License",
+      "memory": {
+        "activation_mib": 3072,
+        "mib": 10002,
+        "vision_per_pixel": 1200
+      },
+      "memory_plans": [
+        "resident",
+        "staged"
+      ],
+      "precision": "int8",
+      "quantization": "int8_convrot",
+      "size_gb": 9.5,
+      "sources": [
+        {
+          "files": [
+            "qwen3.5_9b_qwen_image_2.1_pe_t2i.int8_convrot.safetensors"
+          ],
+          "repo": "Comfy-Org/Qwen-Image-2.1",
+          "revision": "aacf31a6d48e707f352ecba714cee0680da3479b",
+          "subfolder": "text_encoders"
+        },
+        {
+          "files": [
+            "LICENSE",
+            "chat_template.jinja",
+            "config.json",
+            "generation_config.json",
+            "processor_config.json",
+            "system_prompt.txt",
+            "tokenizer.json",
+            "tokenizer_config.json"
+          ],
+          "repo": "Qwen/Qwen-Image-2.1-PE-T2I",
+          "revision": "f3ed7985c788ad75b3ab7223e0c4c51e2a43545b",
+          "subfolder": ""
+        }
+      ],
+      "task": "t2i"
+    },
+    {
+      "format": "comfy",
+      "id": "prompt_rewriter-pe-t2i-w4a8",
+      "kind": "prompt_rewriter",
+      "license": "Qwen-Research-License",
+      "memory": {
+        "activation_mib": 3072,
+        "mib": 7118,
+        "vision_per_pixel": 1200
+      },
+      "memory_plans": [
+        "resident",
+        "staged"
+      ],
+      "precision": "w4a8",
+      "quantization": "w4a8",
+      "size_gb": 6.7,
+      "sources": [
+        {
+          "files": [
+            "qwen3.5_9b_qwen_image_2.1_pe_t2i_w4a8.safetensors"
+          ],
+          "repo": "Comfy-Org/Qwen-Image-2.1",
+          "revision": "aacf31a6d48e707f352ecba714cee0680da3479b",
+          "subfolder": "text_encoders"
+        },
+        {
+          "files": [
+            "LICENSE",
+            "chat_template.jinja",
+            "config.json",
+            "generation_config.json",
+            "processor_config.json",
+            "system_prompt.txt",
+            "tokenizer.json",
+            "tokenizer_config.json"
+          ],
+          "repo": "Qwen/Qwen-Image-2.1-PE-T2I",
+          "revision": "f3ed7985c788ad75b3ab7223e0c4c51e2a43545b",
+          "subfolder": ""
+        }
+      ],
+      "task": "t2i"
+    },
+    {
+      "format": "comfy",
+      "id": "prompt_rewriter-pe-i2i-int8",
+      "kind": "prompt_rewriter",
+      "license": "Qwen-Research-License",
+      "memory": {
+        "activation_mib": 3072,
+        "mib": 10002,
+        "vision_per_pixel": 1200,
+        "vision_pixels": 1048576
+      },
+      "memory_plans": [
+        "resident",
+        "staged"
+      ],
+      "precision": "int8",
+      "quantization": "int8_convrot",
+      "size_gb": 9.5,
+      "sources": [
+        {
+          "files": [
+            "qwen3.5_9b_qwen_image_2.1_pe_i2i.int8_convrot.safetensors"
+          ],
+          "repo": "Comfy-Org/Qwen-Image-2.1",
+          "revision": "aacf31a6d48e707f352ecba714cee0680da3479b",
+          "subfolder": "text_encoders"
+        },
+        {
+          "files": [
+            "LICENSE",
+            "chat_template.jinja",
+            "config.json",
+            "generation_config.json",
+            "processor_config.json",
+            "system_prompt.txt",
+            "tokenizer.json",
+            "tokenizer_config.json"
+          ],
+          "repo": "Qwen/Qwen-Image-2.1-PE-I2I",
+          "revision": "72927bc08afc99b7888ceb7d7d51a12db3700bbd",
+          "subfolder": ""
+        }
+      ],
+      "task": "i2i"
+    },
+    {
+      "format": "comfy",
+      "id": "prompt_rewriter-pe-i2i-w4a8",
+      "kind": "prompt_rewriter",
+      "license": "Qwen-Research-License",
+      "memory": {
+        "activation_mib": 3072,
+        "mib": 7118,
+        "vision_per_pixel": 1200,
+        "vision_pixels": 1048576
+      },
+      "memory_plans": [
+        "resident",
+        "staged"
+      ],
+      "precision": "w4a8",
+      "quantization": "w4a8",
+      "size_gb": 6.7,
+      "sources": [
+        {
+          "files": [
+            "qwen3.5_9b_qwen_image_2.1_pe_i2i_w4a8.safetensors"
+          ],
+          "repo": "Comfy-Org/Qwen-Image-2.1",
+          "revision": "aacf31a6d48e707f352ecba714cee0680da3479b",
+          "subfolder": "text_encoders"
+        },
+        {
+          "files": [
+            "LICENSE",
+            "chat_template.jinja",
+            "config.json",
+            "generation_config.json",
+            "processor_config.json",
+            "system_prompt.txt",
+            "tokenizer.json",
+            "tokenizer_config.json"
+          ],
+          "repo": "Qwen/Qwen-Image-2.1-PE-I2I",
+          "revision": "72927bc08afc99b7888ceb7d7d51a12db3700bbd",
+          "subfolder": ""
+        }
+      ],
+      "task": "i2i"
+    }
+  ],
+  "supported_models": [
+    {
+      "canvas_multiple": 32,
+      "capabilities": [
+        "text_to_image",
+        "image_editing",
+        "multi_reference_editing",
+        "transparent_background",
+        "style_lora"
+      ],
+      "commercial_use": false,
+      "component_options": {
+        "prompt_enhancer": {
+          "choices": [
+            [
+              "off",
+              null,
+              []
+            ],
+            [
+              "official",
+              "int8",
+              [
+                "prompt_rewriter-pe-t2i-int8",
+                "prompt_rewriter-pe-i2i-int8"
+              ]
+            ],
+            [
+              "official",
+              "w4a8",
+              [
+                "prompt_rewriter-pe-t2i-w4a8",
+                "prompt_rewriter-pe-i2i-w4a8"
+              ]
+            ]
+          ],
+          "parameters": [
+            "prompt_enhancer",
+            "prompt_enhancer_precision"
+          ]
+        },
+        "text_encoder": {
+          "choices": [
+            [
+              "official",
+              "int8",
+              [
+                "text_encoder-qwen3vl8b-int8"
+              ]
+            ],
+            [
+              "official",
+              "bf16",
+              [
+                "text_encoder-qwen3vl8b-bf16"
+              ]
+            ],
+            [
+              "official",
+              "w4a8",
+              [
+                "text_encoder-qwen3vl8b-w4a8"
+              ]
+            ],
+            [
+              "heretic",
+              "int8",
+              [
+                "text_encoder-heretic-int8"
+              ]
+            ],
+            [
+              "heretic",
+              "bf16",
+              [
+                "text_encoder-heretic-bf16"
+              ]
+            ],
+            [
+              "heretic",
+              "w4a8",
+              [
+                "text_encoder-heretic-w4a8"
+              ]
+            ],
+            [
+              "heretic",
+              "nvfp4",
+              [
+                "text_encoder-heretic-nvfp4"
+              ]
+            ]
+          ],
+          "parameters": [
+            "text_encoder",
+            "text_encoder_precision"
+          ]
+        },
+        "transformer": {
+          "choices": [
+            [
+              "int8",
+              [
+                "transformer-2.1-int8"
+              ]
+            ],
+            [
+              "bf16",
+              [
+                "transformer-2.1-bf16"
+              ]
+            ],
+            [
+              "nvfp4",
+              [
+                "transformer-2.1-nvfp4"
+              ]
+            ],
+            [
+              "nvfp4-t3",
+              [
+                "transformer-2.1-nvfp4-t3"
+              ]
+            ]
+          ],
+          "parameters": [
+            "model_precision"
+          ]
+        }
+      },
+      "components": [
+        "vae",
+        "processor",
+        "scheduler",
+        "pipeline-index-2.1"
+      ],
+      "default_resolution_tier": "1K",
+      "default_steps": 40,
+      "distilled": false,
+      "download_gb": 18.1,
+      "id": "qwen-image-2.1",
+      "license": "Qwen-Research-License",
+      "license_source": "https://huggingface.co/Qwen/Qwen-Image-2.1/blob/d26bb61231c349cf6b7896fa83353113880e1ba3/LICENSE",
+      "max_reference_images": 10,
+      "memory": {
+        "resident": {
+          "ram_mib": 4096,
+          "vram_mib": 26246
+        },
+        "staged": {
+          "ram_mib": 4096,
+          "vram_mib": 11303
+        },
+        "streamed": {
+          "ram_mib": 10758,
+          "vram_mib": 5043
+        }
+      },
+      "memory_plans": [
+        "resident",
+        "staged",
+        "streamed"
+      ],
+      "source": "https://huggingface.co/Qwen/Qwen-Image-2.1/tree/d26bb61231c349cf6b7896fa83353113880e1ba3",
+      "status": "implemented",
+      "supported_modes": [
+        "text_to_image",
+        "image_edit"
+      ],
+      "workflow": "base"
+    },
+    {
+      "canvas_multiple": 32,
+      "capabilities": [
+        "text_to_image",
+        "image_editing",
+        "multi_reference_editing",
+        "transparent_background",
+        "style_lora"
+      ],
+      "commercial_use": false,
+      "component_options": {
+        "prompt_enhancer": {
+          "choices": [
+            [
+              "off",
+              null,
+              []
+            ],
+            [
+              "official",
+              "int8",
+              [
+                "prompt_rewriter-pe-t2i-int8",
+                "prompt_rewriter-pe-i2i-int8"
+              ]
+            ],
+            [
+              "official",
+              "w4a8",
+              [
+                "prompt_rewriter-pe-t2i-w4a8",
+                "prompt_rewriter-pe-i2i-w4a8"
+              ]
+            ]
+          ],
+          "parameters": [
+            "prompt_enhancer",
+            "prompt_enhancer_precision"
+          ]
+        },
+        "text_encoder": {
+          "choices": [
+            [
+              "official",
+              "int8",
+              [
+                "text_encoder-qwen3vl8b-int8"
+              ]
+            ],
+            [
+              "official",
+              "bf16",
+              [
+                "text_encoder-qwen3vl8b-bf16"
+              ]
+            ],
+            [
+              "official",
+              "w4a8",
+              [
+                "text_encoder-qwen3vl8b-w4a8"
+              ]
+            ],
+            [
+              "heretic",
+              "int8",
+              [
+                "text_encoder-heretic-int8"
+              ]
+            ],
+            [
+              "heretic",
+              "bf16",
+              [
+                "text_encoder-heretic-bf16"
+              ]
+            ],
+            [
+              "heretic",
+              "w4a8",
+              [
+                "text_encoder-heretic-w4a8"
+              ]
+            ],
+            [
+              "heretic",
+              "nvfp4",
+              [
+                "text_encoder-heretic-nvfp4"
+              ]
+            ]
+          ],
+          "parameters": [
+            "text_encoder",
+            "text_encoder_precision"
+          ]
+        },
+        "transformer": {
+          "choices": [
+            [
+              "int8",
+              [
+                "transformer-2.1-turbo-int8"
+              ]
+            ],
+            [
+              "bf16",
+              [
+                "transformer-2.1-turbo-bf16"
+              ]
+            ]
+          ],
+          "parameters": [
+            "model_precision"
+          ]
+        }
+      },
+      "components": [
+        "vae-turbo",
+        "processor-turbo",
+        "scheduler-turbo",
+        "pipeline-index-turbo"
+      ],
+      "default_resolution_tier": "1K",
+      "default_steps": 8,
+      "distilled": true,
+      "download_gb": 17.4,
+      "id": "qwen-image-2.1-turbo",
+      "license": "Qwen-Research-License",
+      "license_source": "https://huggingface.co/Qwen/Qwen-Image-2.1/blob/d26bb61231c349cf6b7896fa83353113880e1ba3/LICENSE",
+      "max_reference_images": 10,
+      "memory": {
+        "resident": {
+          "ram_mib": 4096,
+          "vram_mib": 26246
+        },
+        "staged": {
+          "ram_mib": 4096,
+          "vram_mib": 11303
+        },
+        "streamed": {
+          "ram_mib": 10758,
+          "vram_mib": 5043
+        }
+      },
+      "memory_plans": [
+        "resident",
+        "staged",
+        "streamed"
+      ],
+      "source": "https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo/tree/fc13ba1986fcb905854dc8de2f52eee395f49b5b",
+      "status": "implemented",
+      "supported_modes": [
+        "text_to_image",
+        "image_edit"
+      ],
+      "workflow": "turbo"
+    }
+  ]
+}

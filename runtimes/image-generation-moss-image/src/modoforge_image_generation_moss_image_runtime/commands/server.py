@@ -1,0 +1,146 @@
+"""Persistent MOSS-Image image generation server command."""
+
+from __future__ import annotations
+
+import argparse
+from collections.abc import Mapping
+from pathlib import Path
+from typing import Any
+
+from modoforge_runtime_common.memory_env import parse_memory_size
+from modoforge_runtime_server_common.core.errors import InvalidRequestError
+from modoforge_runtime_server_common.image_generation.server import (
+    add_arguments as add_server_arguments,
+)
+from modoforge_runtime_server_common.image_generation.server import (
+    read_load_options,
+    run_server,
+)
+from modoforge_runtime_server_common.image_generation.service import EngineSession
+
+from modoforge_image_generation_moss_image_runtime.device import resolve_device
+from modoforge_image_generation_moss_image_runtime.manifest import COMPONENT_OPTION_KEYS
+from modoforge_image_generation_moss_image_runtime.param import (
+    MEMORY_PLANS,
+    PARAMS,
+    PROMPT_ENHANCER_MODES,
+)
+from modoforge_image_generation_moss_image_runtime.providers import (
+    get_moss_image_provider,
+)
+from modoforge_image_generation_moss_image_runtime.providers.lora import (
+    parse_lora_selections,
+)
+from modoforge_image_generation_moss_image_runtime.runtime import RUNTIME
+
+LOAD_OPTION_KEYS = ("device", "memory_plan", "shared_gpu_memory", "prompt_enhancer", *COMPONENT_OPTION_KEYS, "loras")
+
+
+def add_arguments(parser: argparse.ArgumentParser) -> None:
+    add_server_arguments(parser, register_runtime_arguments=_register_runtime_arguments)
+
+
+def _register_runtime_arguments(parser: argparse.ArgumentParser) -> None:
+    RUNTIME.parameters.register_arguments(parser, "server")
+
+
+def run(args: argparse.Namespace) -> int:
+    if args.server_command != "run":
+        raise InvalidRequestError("unsupported server command")
+    if args.batch_size != 1:
+        raise InvalidRequestError("MOSS-Image server concurrency must be 1")
+    load_options = resolve_load_options(
+        read_load_options(args.load_options_file),
+        device=args.device,
+        memory_plan=args.memory_plan,
+        shared_gpu_memory=args.shared_gpu_memory,
+        prompt_enhancer=args.prompt_enhancer,
+        component_options={key: getattr(args, key) for key in COMPONENT_OPTION_KEYS},
+        loras=tuple(args.lora),
+    )
+    provider = get_moss_image_provider(args.provider)
+    engine = provider.create_engine(
+        model=args.model,
+        component_options=load_options["component_options"],
+        device=load_options["device"],
+        memory_plan=load_options["memory_plan"],
+        shared_gpu_memory=load_options["shared_gpu_memory"],
+        prompt_enhancer=load_options["prompt_enhancer"],
+        loras=load_options["loras"],
+    )
+    try:
+        engine.preload()
+        engine.warm()
+        session = EngineSession(provider_name=args.provider, model=args.model, engine=engine, params=PARAMS)
+    except BaseException:
+        engine.close()
+        raise
+    return run_server(
+        args,
+        session,
+        runtime=RUNTIME.name,
+        resolved_device=engine.device,
+        title="ModoForge MOSS-Image Image Generation Runtime",
+        load_options={
+            "device": engine.device,
+            "dtype": engine.dtype_name,
+            **engine.placement,
+            "prompt_enhancer": engine.prompt_enhancer,
+            **engine.component_options,
+            "components": engine.components,
+            "loras": [{"id": item.id, "scale": item.scale} for item in engine.loras],
+        },
+        generations_directory=_generations_dir() / "records",
+    )
+
+
+def _generations_dir() -> Path:
+    path = RUNTIME.models_root / "generations"
+    path.mkdir(parents=True, exist_ok=True)
+    return path
+
+
+def resolve_load_options(
+    options: dict[str, Any],
+    *,
+    device: str,
+    memory_plan: str,
+    shared_gpu_memory: str | None,
+    prompt_enhancer: str,
+    component_options: Mapping[str, Any],
+    loras: tuple[str, ...],
+) -> dict[str, Any]:
+    """Merge the load-options file over CLI flags and validate the startup options.
+
+    Component options are checked against the model when the engine is created.
+    """
+    unsupported = sorted(set(options) - set(LOAD_OPTION_KEYS))
+    if unsupported:
+        raise InvalidRequestError(f"unsupported MOSS-Image load options: {unsupported}")
+    resolved_device = options.get("device", device)
+    if not isinstance(resolved_device, str):
+        raise InvalidRequestError("MOSS-Image load option device must be a string")
+    shared = options.get("shared_gpu_memory", shared_gpu_memory)
+    if shared is not None and not isinstance(shared, str):
+        raise InvalidRequestError("MOSS-Image load option shared_gpu_memory must be a size string such as 8G")
+    choices = {
+        "memory_plan": (options.get("memory_plan", memory_plan), MEMORY_PLANS),
+        "prompt_enhancer": (options.get("prompt_enhancer", prompt_enhancer), PROMPT_ENHANCER_MODES),
+    }
+    for name, (value, allowed) in choices.items():
+        if value not in allowed:
+            raise InvalidRequestError(f"MOSS-Image load option {name} must be one of {list(allowed)}")
+    raw_loras = options.get("loras", loras)
+    if not isinstance(raw_loras, (list, tuple)):
+        raise InvalidRequestError("MOSS-Image load option loras must be a list")
+    return {
+        "device": resolve_device(resolved_device),
+        "memory_plan": choices["memory_plan"][0],
+        "shared_gpu_memory": parse_memory_size(shared) if shared else 0,
+        "prompt_enhancer": choices["prompt_enhancer"][0],
+        "component_options": {key: options.get(key, component_options[key]) for key in COMPONENT_OPTION_KEYS},
+        "loras": parse_lora_selections(tuple(raw_loras)),
+    }
+
+
+__all__ = ["LOAD_OPTION_KEYS", "add_arguments", "resolve_load_options", "run"]

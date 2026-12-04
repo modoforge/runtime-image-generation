@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "modoforge-image-generation-moss-image-runtime"
+version = "0.1.0"
+description = "Standalone MOSS-Image text-to-image runtime for ModoForge"
+requires-python = ">=3.12,<3.13"
+license = { text = "Apache-2.0" }
+authors = [{ name = "ModoForge" }]
+dependencies = [
+    "comfy-kitchen>=0.2.41",
+    "fastapi>=0.115,<1",
+    "huggingface-hub==2.5.0",
+    "pydantic>=2.8,<3",
+    "uvicorn[standard]>=0.30,<1",
+]
+
+[project.optional-dependencies]
+inference = [
+    "accelerate>=1.10",
+    "diffusers==0.43.0",
+    "peft>=0.15",
+    "pillow>=10",
+    "psutil>=5.9",
+    "safetensors>=0.6",
+    "transformers==5.26.0",
+]
+test = [
+    "httpx>=0.27",
+    "pytest>=8",
+]
+
+[project.scripts]
+modoforge-image-generation-moss-image-runtime = "modoforge_image_generation_moss_image_runtime.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = [
+    "src/modoforge_image_generation_moss_image_runtime",
+    "src/modoforge_runtime_protocol",
+    "src/modoforge_runtime_common",
+    "src/modoforge_runtime_server_common",
+]

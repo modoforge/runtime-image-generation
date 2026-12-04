@@ -1,0 +1,22 @@
+# Python bytecode and tool caches
+**/__pycache__/
+**/*.py[cod]
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+**/*.egg-info/
+
+# Local environments and build outputs
+.venv/
+build/
+dist/
+
+# Runtime data populated outside the build context
+models/
+cache/
+third_party/
+
+# Development-only files
+tests/
+*.dockerfile
+*.log

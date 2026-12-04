@@ -1,0 +1,2087 @@
+{
+  "default_model": "flux2-klein-4b",
+  "features": {
+    "composable_lora_limit": 4,
+    "distilled_models_fix_sampler": true,
+    "max_boxes": 16,
+    "max_edit_input_images": 10,
+    "supported_aspect_ratios": [
+      "1:1",
+      "4:3",
+      "3:4",
+      "3:2",
+      "2:3",
+      "16:9",
+      "9:16"
+    ],
+    "supported_modes": [
+      "text_to_image",
+      "image_edit"
+    ],
+    "supported_resolution_tiers": [
+      "1K",
+      "2K"
+    ],
+    "supports_batch_editing": false,
+    "supports_batch_submit": false,
+    "supports_callback": false,
+    "supports_edit_bbox": true,
+    "supports_edit_mask": false,
+    "supports_editing": true,
+    "supports_guidance_scale": true,
+    "supports_inference_steps": true,
+    "supports_lora": true,
+    "supports_negative_prompt": true,
+    "supports_prompt_enhancer": true,
+    "supports_reference_images": true,
+    "supports_seed": true,
+    "supports_transparent_background": false
+  },
+  "kind": "image-generation",
+  "provider": "flux",
+  "sampler": {
+    "default_models_by_family": {
+      "flux2": "flux2-klein-4b",
+      "flux3": "flux3-klein"
+    },
+    "flux2": {
+      "base_default_guidance_scale": 4.0,
+      "base_default_steps": 50,
+      "distilled_steps": 4
+    },
+    "flux3": {
+      "base_default_guidance_scale": 3.5,
+      "base_default_steps": 50,
+      "distilled_default_steps": 16,
+      "distilled_step_range": [
+        4,
+        16
+      ]
+    },
+    "kind": "model"
+  },
+  "server": {
+    "default_concurrency": 1,
+    "protocol": "image-generation-v1",
+    "supports_generation_cancellation": true,
+    "supports_sessions": false,
+    "transport_scope": "local-filesystem"
+  },
+  "supported_components": [
+    {
+      "family": "flux2",
+      "format": "safetensors",
+      "id": "transformer-flux2-klein-4b-bf16",
+      "kind": "transformer",
+      "license": "Apache-2.0",
+      "memory": {
+        "activation_per_pixel": 1700,
+        "block_mib": 469,
+        "blocks": 25,
+        "stack_mib": 7021,
+        "trunk_mib": 372
+      },
+      "memory_plans": [
+        "resident",
+        "staged",
+        "streamed"
+      ],
+      "precision": "bf16",
+      "size": "4b",
+      "size_gb": 7.8,
+      "sources": [
+        {
+          "files": [
+            "config.json",
+            "diffusion_pytorch_model.safetensors"
+          ],
+          "repo": "black-forest-labs/FLUX.2-klein-4B",
+          "revision": "e7b7dc27f91deacad38e78976d1f2b499d76a294",
+          "subfolder": "transformer"
+        }
+      ]
+    },
+    {
+      "family": "flux2",
+      "format": "safetensors",
+      "id": "transformer-flux2-klein-base-4b-bf16",
+      "kind": "transformer",
+      "license": "Apache-2.0",
+      "memory": {
+        "activation_per_pixel": 1700,
+        "block_mib": 469,
+        "blocks": 25,
+        "stack_mib": 7021,
+        "trunk_mib": 372
+      },
+      "memory_plans": [
+        "resident",
+        "staged",
+        "streamed"
+      ],
+      "precision": "bf16",
+      "size": "4b",
+      "size_gb": 7.8,
+      "sources": [
+        {
+          "files": [
+            "config.json",
+            "diffusion_pytorch_model.safetensors"
+          ],
+          "repo": "black-forest-labs/FLUX.2-klein-base-4B",
+          "revision": "a3b4f4849157f664bdbc776fd7453c2783562f4d",
+          "subfolder": "transformer"
+        }
+      ]
+    },
+    {
+      "family": "flux2",
+      "format": "safetensors",
+      "gated": true,
+      "id": "transformer-flux2-klein-9b-bf16",
+      "kind": "transformer",
+      "license": "FLUX-Non-Commercial-License",
+      "memory": {
+        "activation_per_pixel": 1700,
+        "block_mib": 833,
+        "blocks": 32,
+        "stack_mib": 16641,
+        "trunk_mib": 676
+      },
+      "memory_plans": [
+        "resident",
+        "staged",
+        "streamed"
+      ],
+      "precision": "bf16",
+      "size": "9b",
+      "size_gb": 18.2,
+      "sources": [
+        {
+          "files": [
+            "config.json",
+            "diffusion_pytorch_model.safetensors.index.json",
+            "diffusion_pytorch_model-00001-of-00002.safetensors",
+            "diffusion_pytorch_model-00002-of-00002.safetensors"
+          ],
+          "repo": "black-forest-labs/FLUX.2-klein-9B",
+          "revision": "92196c8e11f7b6cf2b7493e037d8c5345c559216",
+          "subfolder": "transformer"
+        }
+      ]
+    },
+    {
+      "family": "flux2",
+      "format": "safetensors",
+      "gated": true,
+      "id": "transformer-flux2-klein-base-9b-bf16",
+      "kind": "transformer",
+      "license": "FLUX-Non-Commercial-License",
+      "memory": {
+        "activation_per_pixel": 1700,
+        "block_mib": 833,
+        "blocks": 32,
+        "stack_mib": 16641,
+        "trunk_mib": 676
+      },
+      "memory_plans": [
+        "resident",
+        "staged",
+        "streamed"
+      ],
+      "precision": "bf16",
+      "size": "9b",
+      "size_gb": 18.2,
+      "sources": [
+        {
+          "files": [
+            "config.json",
+            "diffusion_pytorch_model.safetensors.index.json",
+            "diffusion_pytorch_model-00001-of-00002.safetensors",
+            "diffusion_pytorch_model-00002-of-00002.safetensors"
+          ],
+          "repo": "black-forest-labs/FLUX.2-klein-base-9B",
+          "revision": "32773329fbe7e81a90ef971740e8ba4b0364ecf3",
+          "subfolder": "transformer"
+        }
+      ]
+    },
+    {
+      "family": "flux3",
+      "format": "safetensors",
+      "gated": true,
+      "id": "transformer-flux3-klein-bf16",
+      "kind": "transformer",
+      "license": "FLUX-Kommunity-License",
+      "memory": {
+        "activation_per_pixel": 1400,
+        "block_mib": 235,
+        "blocks": 43,
+        "stack_mib": 10063,
+        "trunk_mib": 522
+      },
+      "memory_plans": [
+        "resident",
+        "staged",
+        "streamed"
+      ],
+      "precision": "bf16",
+      "size": "5.6b",
+      "size_gb": 11.1,
+      "sources": [
+        {
+          "files": [
+            "config.json",
+            "diffusion_pytorch_model.safetensors.index.json",
+            "diffusion_pytorch_model-00001-of-00002.safetensors",
+            "diffusion_pytorch_model-00002-of-00002.safetensors"
+          ],
+          "repo": "black-forest-labs/flux-3-image-klein",
+          "revision": "09561231f44e41381c461caf53d5452005a60ac9",
+          "subfolder": "transformer"
+        }
+      ]
+    },
+    {
+      "family": "flux3",
+      "format": "comfy",
+      "gated": true,
+      "id": "transformer-flux3-klein-int8",
+      "kind": "transformer",
+      "license": "FLUX-Kommunity-License",
+      "memory": {
+        "activation_per_pixel": 1400,
+        "block_mib": 118,
+        "blocks": 43,
+        "stack_mib": 5037,
+        "trunk_mib": 522
+      },
+      "memory_plans": [
+        "resident",
+        "staged",
+        "streamed"
+      ],
+      "precision": "int8",
+      "quantization": "int8_convrot",
+      "size": "5.6b",
+      "size_gb": 5.8,
+      "sources": [
+        {
+          "files": [
+            "flux3-image-klein-int8-convrot.safetensors"
+          ],
+          "repo": "black-forest-labs/flux-3-image-klein-comfy",
+          "revision": "9d36114cf7a2e03a45c28f5cc4987d20ebfdb6c1",
+          "subfolder": "diffusion_models"
+        },
+        {
+          "files": [
+            "config.json"
+          ],
+          "repo": "black-forest-labs/flux-3-image-klein",
+          "revision": "09561231f44e41381c461caf53d5452005a60ac9",
+          "subfolder": "transformer"
+        }
+      ]
+    },
+    {
+      "family": "flux3",
+      "format": "comfy",
+      "gated": true,
+      "id": "transformer-flux3-klein-nvfp4",
+      "kind": "transformer",
+      "license": "FLUX-Kommunity-License",
+      "memory": {
+        "activation_per_pixel": 1400,
+        "block_mib": 235,
+        "blocks": 43,
+        "stack_mib": 4512,
+        "trunk_mib": 522
+      },
+      "memory_plans": [
+        "resident",
+        "staged",
+        "streamed"
+      ],
+      "precision": "nvfp4",
+      "quantization": "nvfp4",
+      "size": "5.6b",
+      "size_gb": 5.3,
+      "sources": [
+        {
+          "files": [
+            "flux3-image-klein-nvfp4.safetensors"
+          ],
+          "repo": "black-forest-labs/flux-3-image-klein-comfy",
+          "revision": "9d36114cf7a2e03a45c28f5cc4987d20ebfdb6c1",
+          "subfolder": "diffusion_models"
+        },
+        {
+          "files": [
+            "config.json"
+          ],
+          "repo": "black-forest-labs/flux-3-image-klein",
+          "revision": "09561231f44e41381c461caf53d5452005a60ac9",
+          "subfolder": "transformer"
+        }
+      ]
+    },
+    {
+      "family": "flux3",
+      "format": "safetensors",
+      "gated": true,
+      "id": "transformer-flux3-klein-base-bf16",
+      "kind": "transformer",
+      "license": "FLUX-Kommunity-License",
+      "memory": {
+        "activation_per_pixel": 1400,
+        "block_mib": 235,
+        "blocks": 43,
+        "stack_mib": 10063,
+        "trunk_mib": 502
+      },
+      "memory_plans": [
+        "resident",
+        "staged",
+        "streamed"
+      ],
+      "precision": "bf16",
+      "size": "5.6b",
+      "size_gb": 11.1,
+      "sources": [
+        {
+          "files": [
+            "config.json",
+            "diffusion_pytorch_model.safetensors.index.json",
+            "diffusion_pytorch_model-00001-of-00002.safetensors",
+            "diffusion_pytorch_model-00002-of-00002.safetensors"
+          ],
+          "repo": "black-forest-labs/flux-3-image-klein-base",
+          "revision": "a83ce283b1daa2f3d782645ae7b06c8e73af1b41",
+          "subfolder": "transformer"
+        }
+      ]
+    },
+    {
+      "family": "flux3",
+      "format": "comfy",
+      "gated": true,
+      "id": "transformer-flux3-klein-base-int8",
+      "kind": "transformer",
+      "license": "FLUX-Kommunity-License",
+      "memory": {
+        "activation_per_pixel": 1400,
+        "block_mib": 118,
+        "blocks": 43,
+        "stack_mib": 5037,
+        "trunk_mib": 502
+      },
+      "memory_plans": [
+        "resident",
+        "staged",
+        "streamed"
+      ],
+      "precision": "int8",
+      "quantization": "int8_convrot",
+      "size": "5.6b",
+      "size_gb": 5.8,
+      "sources": [
+        {
+          "files": [
+            "flux3-image-klein-base-int8-convrot.safetensors"
+          ],
+          "repo": "black-forest-labs/flux-3-image-klein-comfy",
+          "revision": "9d36114cf7a2e03a45c28f5cc4987d20ebfdb6c1",
+          "subfolder": "diffusion_models"
+        },
+        {
+          "files": [
+            "config.json"
+          ],
+          "repo": "black-forest-labs/flux-3-image-klein-base",
+          "revision": "a83ce283b1daa2f3d782645ae7b06c8e73af1b41",
+          "subfolder": "transformer"
+        }
+      ]
+    },
+    {
+      "family": "flux3",
+      "format": "comfy",
+      "gated": true,
+      "id": "transformer-flux3-klein-base-nvfp4",
+      "kind": "transformer",
+      "license": "FLUX-Kommunity-License",
+      "memory": {
+        "activation_per_pixel": 1400,
+        "block_mib": 235,
+        "blocks": 43,
+        "stack_mib": 4512,
+        "trunk_mib": 502
+      },
+      "memory_plans": [
+        "resident",
+        "staged",
+        "streamed"
+      ],
+      "precision": "nvfp4",
+      "quantization": "nvfp4",
+      "size": "5.6b",
+      "size_gb": 5.3,
+      "sources": [
+        {
+          "files": [
+            "flux3-image-klein-base-nvfp4.safetensors"
+          ],
+          "repo": "black-forest-labs/flux-3-image-klein-comfy",
+          "revision": "9d36114cf7a2e03a45c28f5cc4987d20ebfdb6c1",
+          "subfolder": "diffusion_models"
+        },
+        {
+          "files": [
+            "config.json"
+          ],
+          "repo": "black-forest-labs/flux-3-image-klein-base",
+          "revision": "a83ce283b1daa2f3d782645ae7b06c8e73af1b41",
+          "subfolder": "transformer"
+        }
+      ]
+    },
+    {
+      "format": "safetensors",
+      "id": "text_encoder-qwen3-4b-bf16",
+      "keep_layers": 28,
+      "kind": "text_encoder",
+      "license": "Apache-2.0",
+      "memory": {
+        "activation_mib": 1024,
+        "block_mib": 193,
+        "blocks": 28,
+        "stack_mib": 5391,
+        "trunk_mib": 742
+      },
+      "memory_plans": [
+        "resident",
+        "staged",
+        "streamed"
+      ],
+      "model_type": "qwen3",
+      "precision": "bf16",
+      "size_gb": 8.0,
+      "sources": [
+        {
+          "files": [
+            "config.json",
+            "generation_config.json",
+            "model.safetensors.index.json",
+            "model-00001-of-00002.safetensors",
+            "model-00002-of-00002.safetensors"
+          ],
+          "repo": "black-forest-labs/FLUX.2-klein-4B",
+          "revision": "e7b7dc27f91deacad38e78976d1f2b499d76a294",
+          "subfolder": "text_encoder"
+        }
+      ],
+      "variant": "official"
+    },
+    {
+      "format": "safetensors",
+      "gated": true,
+      "id": "text_encoder-qwen3-4b-abliterated-bf16",
+      "keep_layers": 28,
+      "kind": "text_encoder",
+      "license": "Apache-2.0",
+      "memory": {
+        "activation_mib": 1024,
+        "block_mib": 193,
+        "blocks": 28,
+        "stack_mib": 5391,
+        "trunk_mib": 742
+      },
+      "memory_plans": [
+        "resident",
+        "staged",
+        "streamed"
+      ],
+      "model_type": "qwen3",
+      "precision": "bf16",
+      "size_gb": 8.0,
+      "sources": [
+        {
+          "files": [
+            "config.json",
+            "generation_config.json",
+            "model.safetensors.index.json",
+            "model-00001-of-00002.safetensors",
+            "model-00002-of-00002.safetensors"
+          ],
+          "repo": "huihui-ai/Qwen3-4B-abliterated",
+          "revision": "ee287eefef0ed77424a83c2bef5fbc145cc3bbad",
+          "subfolder": ""
+        }
+      ],
+      "variant": "abliterated"
+    },
+    {
+      "format": "comfy",
+      "id": "text_encoder-qwen3-4b-fp4",
+      "keep_layers": 28,
+      "kind": "text_encoder",
+      "license": "Apache-2.0",
+      "memory": {
+        "activation_mib": 1024,
+        "block_mib": 167,
+        "blocks": 28,
+        "stack_mib": 2262,
+        "trunk_mib": 742
+      },
+      "memory_plans": [
+        "resident",
+        "staged",
+        "streamed"
+      ],
+      "model_type": "qwen3",
+      "precision": "fp4",
+      "quantization": "fp4_mixed",
+      "size_gb": 3.9,
+      "sources": [
+        {
+          "files": [
+            "qwen_3_4b_fp4_flux2.safetensors"
+          ],
+          "repo": "Comfy-Org/Flux-2-Klein-4B",
+          "revision": "5b3abca5c0dc1ecd4eaf3340868d09063fc1c965",
+          "subfolder": "split_files/text_encoders"
+        },
+        {
+          "files": [
+            "config.json"
+          ],
+          "repo": "black-forest-labs/FLUX.2-klein-4B",
+          "revision": "e7b7dc27f91deacad38e78976d1f2b499d76a294",
+          "subfolder": "text_encoder"
+        }
+      ],
+      "variant": "official"
+    },
+    {
+      "format": "safetensors",
+      "gated": true,
+      "id": "text_encoder-qwen3-8b-bf16",
+      "keep_layers": 28,
+      "kind": "text_encoder",
+      "license": "Apache-2.0",
+      "memory": {
+        "activation_mib": 1024,
+        "block_mib": 369,
+        "blocks": 28,
+        "stack_mib": 10305,
+        "trunk_mib": 1188
+      },
+      "memory_plans": [
+        "resident",
+        "staged",
+        "streamed"
+      ],
+      "model_type": "qwen3",
+      "precision": "bf16",
+      "size_gb": 16.4,
+      "sources": [
+        {
+          "files": [
+            "config.json",
+            "generation_config.json",
+            "model.safetensors.index.json",
+            "model-00001-of-00004.safetensors",
+            "model-00002-of-00004.safetensors",
+            "model-00003-of-00004.safetensors",
+            "model-00004-of-00004.safetensors"
+          ],
+          "repo": "black-forest-labs/FLUX.2-klein-9B",
+          "revision": "92196c8e11f7b6cf2b7493e037d8c5345c559216",
+          "subfolder": "text_encoder"
+        }
+      ],
+      "variant": "official"
+    },
+    {
+      "format": "safetensors",
+      "id": "text_encoder-qwen3-8b-abliterated-bf16",
+      "keep_layers": 28,
+      "kind": "text_encoder",
+      "license": "Apache-2.0",
+      "memory": {
+        "activation_mib": 1024,
+        "block_mib": 369,
+        "blocks": 28,
+        "stack_mib": 10305,
+        "trunk_mib": 1188
+      },
+      "memory_plans": [
+        "resident",
+        "staged",
+        "streamed"
+      ],
+      "model_type": "qwen3",
+      "precision": "bf16",
+      "size_gb": 16.4,
+      "sources": [
+        {
+          "files": [
+            "config.json",
+            "generation_config.json",
+            "model.safetensors.index.json",
+            "model-00001-of-00004.safetensors",
+            "model-00002-of-00004.safetensors",
+            "model-00003-of-00004.safetensors",
+            "model-00004-of-00004.safetensors"
+          ],
+          "repo": "huihui-ai/Huihui-Qwen3-8B-abliterated-v2",
+          "revision": "7d89db76029281fd8f3e6698a8e30738608105a9",
+          "subfolder": ""
+        }
+      ],
+      "variant": "abliterated"
+    },
+    {
+      "format": "comfy",
+      "gated": true,
+      "id": "text_encoder-qwen3-8b-fp8",
+      "keep_layers": 28,
+      "kind": "text_encoder",
+      "license": "Apache-2.0",
+      "memory": {
+        "activation_mib": 1024,
+        "block_mib": 329,
+        "blocks": 28,
+        "stack_mib": 6228,
+        "trunk_mib": 1188
+      },
+      "memory_plans": [
+        "resident",
+        "staged",
+        "streamed"
+      ],
+      "model_type": "qwen3",
+      "precision": "fp8",
+      "quantization": "fp8_mixed",
+      "size_gb": 8.7,
+      "sources": [
+        {
+          "files": [
+            "qwen_3_8b_fp8mixed.safetensors"
+          ],
+          "repo": "Comfy-Org/Flux-2-Klein-9B",
+          "revision": "1138ce884c8e977cdacacbe779784fec4426bb3f",
+          "subfolder": "split_files/text_encoders"
+        },
+        {
+          "files": [
+            "config.json"
+          ],
+          "repo": "black-forest-labs/FLUX.2-klein-9B",
+          "revision": "92196c8e11f7b6cf2b7493e037d8c5345c559216",
+          "subfolder": "text_encoder"
+        }
+      ],
+      "variant": "official"
+    },
+    {
+      "format": "comfy",
+      "gated": true,
+      "id": "text_encoder-qwen3-8b-fp4",
+      "keep_layers": 28,
+      "kind": "text_encoder",
+      "license": "Apache-2.0",
+      "memory": {
+        "activation_mib": 1024,
+        "block_mib": 313,
+        "blocks": 28,
+        "stack_mib": 4473,
+        "trunk_mib": 1188
+      },
+      "memory_plans": [
+        "resident",
+        "staged",
+        "streamed"
+      ],
+      "model_type": "qwen3",
+      "precision": "fp4",
+      "quantization": "fp4_mixed",
+      "size_gb": 6.8,
+      "sources": [
+        {
+          "files": [
+            "qwen_3_8b_fp4mixed.safetensors"
+          ],
+          "repo": "Comfy-Org/Flux-2-Klein-9B",
+          "revision": "1138ce884c8e977cdacacbe779784fec4426bb3f",
+          "subfolder": "split_files/text_encoders"
+        },
+        {
+          "files": [
+            "config.json"
+          ],
+          "repo": "black-forest-labs/FLUX.2-klein-9B",
+          "revision": "92196c8e11f7b6cf2b7493e037d8c5345c559216",
+          "subfolder": "text_encoder"
+        }
+      ],
+      "variant": "official"
+    },
+    {
+      "format": "safetensors",
+      "gated": true,
+      "id": "text_encoder-qwen3vl-4b-bf16",
+      "keep_layers": 33,
+      "kind": "text_encoder",
+      "license": "Apache-2.0",
+      "memory": {
+        "activation_mib": 1024,
+        "block_mib": 193,
+        "blocks": 33,
+        "stack_mib": 6353,
+        "trunk_mib": 742
+      },
+      "memory_plans": [
+        "resident",
+        "staged",
+        "streamed"
+      ],
+      "model_type": "qwen3_vl",
+      "precision": "bf16",
+      "size_gb": 8.9,
+      "sources": [
+        {
+          "files": [
+            "config.json",
+            "generation_config.json",
+            "preprocessor_config.json",
+            "video_preprocessor_config.json",
+            "tokenizer.json",
+            "tokenizer_config.json",
+            "vocab.json",
+            "merges.txt",
+            "chat_template.json",
+            "LICENSE",
+            "model.safetensors.index.json",
+            "model-00001-of-00002.safetensors",
+            "model-00002-of-00002.safetensors"
+          ],
+          "repo": "black-forest-labs/flux-3-image-klein",
+          "revision": "09561231f44e41381c461caf53d5452005a60ac9",
+          "subfolder": "text_encoder"
+        }
+      ],
+      "variant": "official"
+    },
+    {
+      "format": "comfy",
+      "gated": true,
+      "id": "text_encoder-qwen3vl-4b-int8",
+      "keep_layers": 33,
+      "kind": "text_encoder",
+      "license": "Apache-2.0",
+      "memory": {
+        "activation_mib": 1024,
+        "block_mib": 97,
+        "blocks": 33,
+        "stack_mib": 3181,
+        "trunk_mib": 742
+      },
+      "memory_plans": [
+        "resident",
+        "staged",
+        "streamed"
+      ],
+      "model_type": "qwen3_vl",
+      "precision": "int8",
+      "quantization": "int8_convrot",
+      "size_gb": 4.9,
+      "sources": [
+        {
+          "files": [
+            "qwen3vl_4b_int8_convrot.safetensors"
+          ],
+          "repo": "black-forest-labs/flux-3-image-klein-comfy",
+          "revision": "9d36114cf7a2e03a45c28f5cc4987d20ebfdb6c1",
+          "subfolder": "text_encoders"
+        },
+        {
+          "files": [
+            "config.json",
+            "generation_config.json",
+            "preprocessor_config.json",
+            "video_preprocessor_config.json",
+            "tokenizer.json",
+            "tokenizer_config.json",
+            "vocab.json",
+            "merges.txt",
+            "chat_template.json",
+            "LICENSE"
+          ],
+          "repo": "black-forest-labs/flux-3-image-klein",
+          "revision": "09561231f44e41381c461caf53d5452005a60ac9",
+          "subfolder": "text_encoder"
+        }
+      ],
+      "variant": "official"
+    },
+    {
+      "format": "safetensors",
+      "id": "text_encoder-qwen3vl-4b-abliterated-bf16",
+      "keep_layers": 33,
+      "kind": "text_encoder",
+      "license": "Apache-2.0",
+      "memory": {
+        "activation_mib": 1024,
+        "block_mib": 193,
+        "blocks": 33,
+        "stack_mib": 6353,
+        "trunk_mib": 742
+      },
+      "memory_plans": [
+        "resident",
+        "staged",
+        "streamed"
+      ],
+      "model_type": "qwen3_vl",
+      "precision": "bf16",
+      "size_gb": 8.9,
+      "sources": [
+        {
+          "files": [
+            "config.json",
+            "generation_config.json",
+            "preprocessor_config.json",
+            "video_preprocessor_config.json",
+            "tokenizer.json",
+            "tokenizer_config.json",
+            "vocab.json",
+            "merges.txt",
+            "added_tokens.json",
+            "special_tokens_map.json",
+            "chat_template.jinja",
+            "model.safetensors.index.json",
+            "model-00001-of-00002.safetensors",
+            "model-00002-of-00002.safetensors"
+          ],
+          "repo": "huihui-ai/Huihui-Qwen3-VL-4B-Instruct-abliterated",
+          "revision": "ce72a7c22aacb493fb94478de3bfbe834c61844a",
+          "subfolder": ""
+        }
+      ],
+      "variant": "abliterated"
+    },
+    {
+      "format": "diffusers",
+      "id": "tokenizer-flux2",
+      "kind": "tokenizer",
+      "license": "Apache-2.0",
+      "sources": [
+        {
+          "files": [
+            "added_tokens.json",
+            "chat_template.jinja",
+            "merges.txt",
+            "special_tokens_map.json",
+            "tokenizer.json",
+            "tokenizer_config.json",
+            "vocab.json"
+          ],
+          "repo": "black-forest-labs/FLUX.2-klein-4B",
+          "revision": "e7b7dc27f91deacad38e78976d1f2b499d76a294",
+          "subfolder": "tokenizer"
+        }
+      ]
+    },
+    {
+      "format": "safetensors",
+      "id": "vae-flux2",
+      "kind": "vae",
+      "license": "Apache-2.0",
+      "memory": {
+        "activation_per_pixel": 4400,
+        "mib": 161,
+        "tile_sides": [
+          1024,
+          512,
+          256
+        ]
+      },
+      "memory_plans": [
+        "resident",
+        "staged"
+      ],
+      "size_gb": 0.2,
+      "sources": [
+        {
+          "files": [
+            "config.json",
+            "diffusion_pytorch_model.safetensors"
+          ],
+          "repo": "black-forest-labs/FLUX.2-klein-4B",
+          "revision": "e7b7dc27f91deacad38e78976d1f2b499d76a294",
+          "subfolder": "vae"
+        }
+      ]
+    },
+    {
+      "format": "safetensors",
+      "id": "vae-flux2-small-decoder",
+      "kind": "vae",
+      "license": "Apache-2.0",
+      "memory": {
+        "activation_per_pixel": 4400,
+        "mib": 119,
+        "tile_sides": [
+          1024,
+          512,
+          256
+        ]
+      },
+      "memory_plans": [
+        "resident",
+        "staged"
+      ],
+      "size_gb": 0.3,
+      "sources": [
+        {
+          "files": [
+            "config.json",
+            "diffusion_pytorch_model.safetensors"
+          ],
+          "repo": "black-forest-labs/FLUX.2-small-decoder",
+          "revision": "a3efc24f613ef42d9428af62fdbd6f5fd8856c4a",
+          "subfolder": ""
+        }
+      ]
+    },
+    {
+      "format": "diffusers",
+      "id": "scheduler-flux2",
+      "kind": "scheduler",
+      "license": "Apache-2.0",
+      "sources": [
+        {
+          "files": [
+            "scheduler_config.json"
+          ],
+          "repo": "black-forest-labs/FLUX.2-klein-4B",
+          "revision": "e7b7dc27f91deacad38e78976d1f2b499d76a294",
+          "subfolder": "scheduler"
+        }
+      ]
+    },
+    {
+      "format": "diffusers",
+      "id": "pipeline-index-flux2-klein",
+      "kind": "pipeline_index",
+      "license": "Apache-2.0",
+      "sources": [
+        {
+          "files": [
+            "model_index.json",
+            "LICENSE.md"
+          ],
+          "repo": "black-forest-labs/FLUX.2-klein-4B",
+          "revision": "e7b7dc27f91deacad38e78976d1f2b499d76a294",
+          "subfolder": ""
+        }
+      ]
+    },
+    {
+      "format": "diffusers",
+      "id": "pipeline-index-flux2-klein-base",
+      "kind": "pipeline_index",
+      "license": "Apache-2.0",
+      "sources": [
+        {
+          "files": [
+            "model_index.json",
+            "LICENSE.md"
+          ],
+          "repo": "black-forest-labs/FLUX.2-klein-base-4B",
+          "revision": "a3b4f4849157f664bdbc776fd7453c2783562f4d",
+          "subfolder": ""
+        }
+      ]
+    },
+    {
+      "format": "safetensors",
+      "gated": true,
+      "id": "vae-flux3",
+      "kind": "vae",
+      "license": "FLUX-Kommunity-License",
+      "memory": {
+        "activation_per_pixel": 7400,
+        "mib": 321,
+        "tile_sides": [
+          1024,
+          512,
+          256
+        ]
+      },
+      "memory_plans": [
+        "resident",
+        "staged"
+      ],
+      "size_gb": 0.4,
+      "sources": [
+        {
+          "files": [
+            "config.json",
+            "diffusion_pytorch_model.safetensors"
+          ],
+          "repo": "black-forest-labs/flux-3-image-klein",
+          "revision": "09561231f44e41381c461caf53d5452005a60ac9",
+          "subfolder": "vae"
+        }
+      ]
+    },
+    {
+      "format": "diffusers",
+      "gated": true,
+      "id": "pipeline-index-flux3-klein",
+      "kind": "pipeline_index",
+      "license": "FLUX-Kommunity-License",
+      "sources": [
+        {
+          "files": [
+            "modular_model_index.json",
+            "LICENSE.md",
+            "NOTICE.md"
+          ],
+          "repo": "black-forest-labs/flux-3-image-klein",
+          "revision": "09561231f44e41381c461caf53d5452005a60ac9",
+          "subfolder": ""
+        }
+      ]
+    },
+    {
+      "format": "diffusers",
+      "gated": true,
+      "id": "pipeline-index-flux3-klein-base",
+      "kind": "pipeline_index",
+      "license": "FLUX-Kommunity-License",
+      "sources": [
+        {
+          "files": [
+            "modular_model_index.json",
+            "LICENSE.md",
+            "NOTICE.md"
+          ],
+          "repo": "black-forest-labs/flux-3-image-klein-base",
+          "revision": "a83ce283b1daa2f3d782645ae7b06c8e73af1b41",
+          "subfolder": ""
+        }
+      ]
+    },
+    {
+      "format": "safetensors",
+      "id": "prompt_upsampler-flux3-pup-bf16",
+      "kind": "prompt_upsampler",
+      "license": "Apache-2.0",
+      "memory": {
+        "activation_mib": 3072,
+        "mib": 17948,
+        "vision_per_pixel": 300
+      },
+      "memory_plans": [
+        "resident",
+        "staged"
+      ],
+      "precision": "bf16",
+      "size_gb": 18.8,
+      "sources": [
+        {
+          "files": [
+            "config.json",
+            "generation_config.json",
+            "preprocessor_config.json",
+            "processor_config.json",
+            "video_preprocessor_config.json",
+            "system_prompts.json",
+            "tokenizer.json",
+            "tokenizer_config.json",
+            "chat_template.jinja",
+            "model.safetensors"
+          ],
+          "repo": "black-forest-labs/flux-3-image-klein-pup",
+          "revision": "a57899549f8f6f64c6c4d88db30827d496ff76d0",
+          "subfolder": ""
+        }
+      ],
+      "variant": "official"
+    },
+    {
+      "format": "comfy",
+      "gated": true,
+      "id": "prompt_upsampler-flux3-pup-int8",
+      "kind": "prompt_upsampler",
+      "license": "Apache-2.0",
+      "memory": {
+        "activation_mib": 3072,
+        "mib": 10002,
+        "vision_per_pixel": 300
+      },
+      "memory_plans": [
+        "resident",
+        "staged"
+      ],
+      "precision": "int8",
+      "quantization": "int8_convrot",
+      "size_gb": 9.8,
+      "sources": [
+        {
+          "files": [
+            "qwen3.5_9b_flux3_prompt_upsampler_int8_convrot.safetensors"
+          ],
+          "repo": "black-forest-labs/flux-3-image-klein-comfy",
+          "revision": "9d36114cf7a2e03a45c28f5cc4987d20ebfdb6c1",
+          "subfolder": "text_encoders"
+        },
+        {
+          "files": [
+            "config.json",
+            "generation_config.json",
+            "preprocessor_config.json",
+            "processor_config.json",
+            "video_preprocessor_config.json",
+            "system_prompts.json",
+            "tokenizer.json",
+            "tokenizer_config.json",
+            "chat_template.jinja"
+          ],
+          "repo": "black-forest-labs/flux-3-image-klein-pup",
+          "revision": "a57899549f8f6f64c6c4d88db30827d496ff76d0",
+          "subfolder": ""
+        }
+      ],
+      "variant": "official"
+    },
+    {
+      "format": "comfy",
+      "gated": true,
+      "id": "prompt_upsampler-flux3-pup-w4a8",
+      "kind": "prompt_upsampler",
+      "license": "Apache-2.0",
+      "memory": {
+        "activation_mib": 3072,
+        "mib": 7118,
+        "vision_per_pixel": 300
+      },
+      "memory_plans": [
+        "resident",
+        "staged"
+      ],
+      "precision": "w4a8",
+      "quantization": "w4a8",
+      "size_gb": 6.7,
+      "sources": [
+        {
+          "files": [
+            "qwen3.5_9b_flux3_prompt_upsampler_w4a8.safetensors"
+          ],
+          "repo": "black-forest-labs/flux-3-image-klein-comfy",
+          "revision": "9d36114cf7a2e03a45c28f5cc4987d20ebfdb6c1",
+          "subfolder": "text_encoders"
+        },
+        {
+          "files": [
+            "config.json",
+            "generation_config.json",
+            "preprocessor_config.json",
+            "processor_config.json",
+            "video_preprocessor_config.json",
+            "system_prompts.json",
+            "tokenizer.json",
+            "tokenizer_config.json",
+            "chat_template.jinja"
+          ],
+          "repo": "black-forest-labs/flux-3-image-klein-pup",
+          "revision": "a57899549f8f6f64c6c4d88db30827d496ff76d0",
+          "subfolder": ""
+        }
+      ],
+      "variant": "official"
+    },
+    {
+      "format": "safetensors",
+      "id": "prompt_upsampler-flux3-pup-abliterated-bf16",
+      "kind": "prompt_upsampler",
+      "license": "Apache-2.0",
+      "memory": {
+        "activation_mib": 3072,
+        "mib": 17948,
+        "vision_per_pixel": 300
+      },
+      "memory_plans": [
+        "resident",
+        "staged"
+      ],
+      "precision": "bf16",
+      "size_gb": 18.8,
+      "sources": [
+        {
+          "files": [
+            "config.json",
+            "generation_config.json",
+            "processor_config.json",
+            "system_prompts.json",
+            "tokenizer.json",
+            "tokenizer_config.json",
+            "chat_template.jinja",
+            "model.safetensors.index.json",
+            "model-00001-of-00004.safetensors",
+            "model-00002-of-00004.safetensors",
+            "model-00003-of-00004.safetensors",
+            "model-00004-of-00004.safetensors"
+          ],
+          "repo": "prithivMLmods/flux-3-image-klein-prompt-upsampler-abliterated",
+          "revision": "c707a67fe48eb6aeb65862595e775e7b6bcabf04",
+          "subfolder": ""
+        }
+      ],
+      "variant": "abliterated"
+    }
+  ],
+  "supported_models": [
+    {
+      "canvas_multiple": 16,
+      "capabilities": [
+        "text_to_image",
+        "image_editing",
+        "multi_reference_editing",
+        "style_lora"
+      ],
+      "commercial_use": true,
+      "component_options": {
+        "prompt_enhancer": {
+          "choices": [
+            [
+              "off",
+              null,
+              []
+            ]
+          ],
+          "parameters": [
+            "prompt_enhancer",
+            "prompt_enhancer_precision"
+          ]
+        },
+        "text_encoder": {
+          "choices": [
+            [
+              "official",
+              "bf16",
+              [
+                "text_encoder-qwen3-4b-bf16"
+              ]
+            ],
+            [
+              "official",
+              "fp4",
+              [
+                "text_encoder-qwen3-4b-fp4"
+              ]
+            ],
+            [
+              "abliterated",
+              "bf16",
+              [
+                "text_encoder-qwen3-4b-abliterated-bf16"
+              ]
+            ]
+          ],
+          "parameters": [
+            "text_encoder",
+            "text_encoder_precision"
+          ]
+        },
+        "transformer": {
+          "choices": [
+            [
+              "bf16",
+              [
+                "transformer-flux2-klein-4b-bf16"
+              ]
+            ]
+          ],
+          "parameters": [
+            "model_precision"
+          ]
+        },
+        "vae": {
+          "choices": [
+            [
+              "full",
+              [
+                "vae-flux2"
+              ]
+            ],
+            [
+              "small",
+              [
+                "vae-flux2-small-decoder"
+              ]
+            ]
+          ],
+          "parameters": [
+            "vae_decoder"
+          ]
+        }
+      },
+      "components": [
+        "tokenizer-flux2",
+        "scheduler-flux2",
+        "pipeline-index-flux2-klein"
+      ],
+      "default_guidance_scale": null,
+      "default_resolution_tier": "1K",
+      "default_steps": 4,
+      "distilled": true,
+      "download_gb": 16.0,
+      "family": "flux2",
+      "id": "flux2-klein-4b",
+      "license": "Apache-2.0",
+      "license_source": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B/blob/e7b7dc27f91deacad38e78976d1f2b499d76a294/LICENSE.md",
+      "max_reference_images": 10,
+      "memory": {
+        "resident": {
+          "ram_mib": 4096,
+          "vram_mib": 18855
+        },
+        "staged": {
+          "ram_mib": 4096,
+          "vram_mib": 9861
+        },
+        "streamed": {
+          "ram_mib": 11117,
+          "vram_mib": 3778
+        }
+      },
+      "memory_plans": [
+        "resident",
+        "staged",
+        "streamed"
+      ],
+      "status": "implemented",
+      "supported_modes": [
+        "text_to_image",
+        "image_edit"
+      ],
+      "workflow": "flux2-klein-4b"
+    },
+    {
+      "canvas_multiple": 16,
+      "capabilities": [
+        "text_to_image",
+        "image_editing",
+        "multi_reference_editing",
+        "style_lora"
+      ],
+      "commercial_use": false,
+      "component_options": {
+        "prompt_enhancer": {
+          "choices": [
+            [
+              "off",
+              null,
+              []
+            ]
+          ],
+          "parameters": [
+            "prompt_enhancer",
+            "prompt_enhancer_precision"
+          ]
+        },
+        "text_encoder": {
+          "choices": [
+            [
+              "official",
+              "bf16",
+              [
+                "text_encoder-qwen3-8b-bf16"
+              ]
+            ],
+            [
+              "official",
+              "fp8",
+              [
+                "text_encoder-qwen3-8b-fp8"
+              ]
+            ],
+            [
+              "official",
+              "fp4",
+              [
+                "text_encoder-qwen3-8b-fp4"
+              ]
+            ],
+            [
+              "abliterated",
+              "bf16",
+              [
+                "text_encoder-qwen3-8b-abliterated-bf16"
+              ]
+            ]
+          ],
+          "parameters": [
+            "text_encoder",
+            "text_encoder_precision"
+          ]
+        },
+        "transformer": {
+          "choices": [
+            [
+              "bf16",
+              [
+                "transformer-flux2-klein-9b-bf16"
+              ]
+            ]
+          ],
+          "parameters": [
+            "model_precision"
+          ]
+        },
+        "vae": {
+          "choices": [
+            [
+              "full",
+              [
+                "vae-flux2"
+              ]
+            ],
+            [
+              "small",
+              [
+                "vae-flux2-small-decoder"
+              ]
+            ]
+          ],
+          "parameters": [
+            "vae_decoder"
+          ]
+        }
+      },
+      "components": [
+        "tokenizer-flux2",
+        "scheduler-flux2",
+        "pipeline-index-flux2-klein"
+      ],
+      "default_guidance_scale": null,
+      "default_resolution_tier": "1K",
+      "default_steps": 4,
+      "distilled": true,
+      "download_gb": 34.8,
+      "family": "flux2",
+      "id": "flux2-klein-9b",
+      "license": "FLUX-Non-Commercial-License",
+      "license_source": "https://huggingface.co/black-forest-labs/FLUX.2-klein-9B/blob/92196c8e11f7b6cf2b7493e037d8c5345c559216/LICENSE.md",
+      "max_reference_images": 10,
+      "memory": {
+        "resident": {
+          "ram_mib": 4096,
+          "vram_mib": 34139
+        },
+        "staged": {
+          "ram_mib": 4096,
+          "vram_mib": 19785
+        },
+        "streamed": {
+          "ram_mib": 20737,
+          "vram_mib": 4810
+        }
+      },
+      "memory_plans": [
+        "resident",
+        "staged",
+        "streamed"
+      ],
+      "status": "implemented",
+      "supported_modes": [
+        "text_to_image",
+        "image_edit"
+      ],
+      "workflow": "flux2-klein-9b"
+    },
+    {
+      "canvas_multiple": 16,
+      "capabilities": [
+        "text_to_image",
+        "image_editing",
+        "multi_reference_editing",
+        "style_lora"
+      ],
+      "commercial_use": true,
+      "component_options": {
+        "prompt_enhancer": {
+          "choices": [
+            [
+              "off",
+              null,
+              []
+            ]
+          ],
+          "parameters": [
+            "prompt_enhancer",
+            "prompt_enhancer_precision"
+          ]
+        },
+        "text_encoder": {
+          "choices": [
+            [
+              "official",
+              "bf16",
+              [
+                "text_encoder-qwen3-4b-bf16"
+              ]
+            ],
+            [
+              "official",
+              "fp4",
+              [
+                "text_encoder-qwen3-4b-fp4"
+              ]
+            ],
+            [
+              "abliterated",
+              "bf16",
+              [
+                "text_encoder-qwen3-4b-abliterated-bf16"
+              ]
+            ]
+          ],
+          "parameters": [
+            "text_encoder",
+            "text_encoder_precision"
+          ]
+        },
+        "transformer": {
+          "choices": [
+            [
+              "bf16",
+              [
+                "transformer-flux2-klein-base-4b-bf16"
+              ]
+            ]
+          ],
+          "parameters": [
+            "model_precision"
+          ]
+        },
+        "vae": {
+          "choices": [
+            [
+              "full",
+              [
+                "vae-flux2"
+              ]
+            ],
+            [
+              "small",
+              [
+                "vae-flux2-small-decoder"
+              ]
+            ]
+          ],
+          "parameters": [
+            "vae_decoder"
+          ]
+        }
+      },
+      "components": [
+        "tokenizer-flux2",
+        "scheduler-flux2",
+        "pipeline-index-flux2-klein-base"
+      ],
+      "default_guidance_scale": 4.0,
+      "default_resolution_tier": "1K",
+      "default_steps": 50,
+      "distilled": false,
+      "download_gb": 16.0,
+      "family": "flux2",
+      "id": "flux2-klein-base-4b",
+      "license": "Apache-2.0",
+      "license_source": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B/blob/e7b7dc27f91deacad38e78976d1f2b499d76a294/LICENSE.md",
+      "max_reference_images": 10,
+      "memory": {
+        "resident": {
+          "ram_mib": 4096,
+          "vram_mib": 18855
+        },
+        "staged": {
+          "ram_mib": 4096,
+          "vram_mib": 9861
+        },
+        "streamed": {
+          "ram_mib": 11117,
+          "vram_mib": 3778
+        }
+      },
+      "memory_plans": [
+        "resident",
+        "staged",
+        "streamed"
+      ],
+      "status": "implemented",
+      "supported_modes": [
+        "text_to_image",
+        "image_edit"
+      ],
+      "workflow": "flux2-klein-4b"
+    },
+    {
+      "canvas_multiple": 16,
+      "capabilities": [
+        "text_to_image",
+        "image_editing",
+        "multi_reference_editing",
+        "style_lora"
+      ],
+      "commercial_use": false,
+      "component_options": {
+        "prompt_enhancer": {
+          "choices": [
+            [
+              "off",
+              null,
+              []
+            ]
+          ],
+          "parameters": [
+            "prompt_enhancer",
+            "prompt_enhancer_precision"
+          ]
+        },
+        "text_encoder": {
+          "choices": [
+            [
+              "official",
+              "bf16",
+              [
+                "text_encoder-qwen3-8b-bf16"
+              ]
+            ],
+            [
+              "official",
+              "fp8",
+              [
+                "text_encoder-qwen3-8b-fp8"
+              ]
+            ],
+            [
+              "official",
+              "fp4",
+              [
+                "text_encoder-qwen3-8b-fp4"
+              ]
+            ],
+            [
+              "abliterated",
+              "bf16",
+              [
+                "text_encoder-qwen3-8b-abliterated-bf16"
+              ]
+            ]
+          ],
+          "parameters": [
+            "text_encoder",
+            "text_encoder_precision"
+          ]
+        },
+        "transformer": {
+          "choices": [
+            [
+              "bf16",
+              [
+                "transformer-flux2-klein-base-9b-bf16"
+              ]
+            ]
+          ],
+          "parameters": [
+            "model_precision"
+          ]
+        },
+        "vae": {
+          "choices": [
+            [
+              "full",
+              [
+                "vae-flux2"
+              ]
+            ],
+            [
+              "small",
+              [
+                "vae-flux2-small-decoder"
+              ]
+            ]
+          ],
+          "parameters": [
+            "vae_decoder"
+          ]
+        }
+      },
+      "components": [
+        "tokenizer-flux2",
+        "scheduler-flux2",
+        "pipeline-index-flux2-klein-base"
+      ],
+      "default_guidance_scale": 4.0,
+      "default_resolution_tier": "1K",
+      "default_steps": 50,
+      "distilled": false,
+      "download_gb": 34.8,
+      "family": "flux2",
+      "id": "flux2-klein-base-9b",
+      "license": "FLUX-Non-Commercial-License",
+      "license_source": "https://huggingface.co/black-forest-labs/FLUX.2-klein-9B/blob/92196c8e11f7b6cf2b7493e037d8c5345c559216/LICENSE.md",
+      "max_reference_images": 10,
+      "memory": {
+        "resident": {
+          "ram_mib": 4096,
+          "vram_mib": 34139
+        },
+        "staged": {
+          "ram_mib": 4096,
+          "vram_mib": 19785
+        },
+        "streamed": {
+          "ram_mib": 20737,
+          "vram_mib": 4810
+        }
+      },
+      "memory_plans": [
+        "resident",
+        "staged",
+        "streamed"
+      ],
+      "status": "implemented",
+      "supported_modes": [
+        "text_to_image",
+        "image_edit"
+      ],
+      "workflow": "flux2-klein-9b"
+    },
+    {
+      "canvas_multiple": 16,
+      "capabilities": [
+        "text_to_image",
+        "image_editing",
+        "multi_reference_editing",
+        "style_lora",
+        "layout_boxes"
+      ],
+      "commercial_use": false,
+      "component_options": {
+        "prompt_enhancer": {
+          "choices": [
+            [
+              "off",
+              null,
+              []
+            ],
+            [
+              "official",
+              "int8",
+              [
+                "prompt_upsampler-flux3-pup-int8"
+              ]
+            ],
+            [
+              "official",
+              "w4a8",
+              [
+                "prompt_upsampler-flux3-pup-w4a8"
+              ]
+            ],
+            [
+              "official",
+              "bf16",
+              [
+                "prompt_upsampler-flux3-pup-bf16"
+              ]
+            ],
+            [
+              "abliterated",
+              "bf16",
+              [
+                "prompt_upsampler-flux3-pup-abliterated-bf16"
+              ]
+            ]
+          ],
+          "parameters": [
+            "prompt_enhancer",
+            "prompt_enhancer_precision"
+          ]
+        },
+        "text_encoder": {
+          "choices": [
+            [
+              "official",
+              "bf16",
+              [
+                "text_encoder-qwen3vl-4b-bf16"
+              ]
+            ],
+            [
+              "official",
+              "int8",
+              [
+                "text_encoder-qwen3vl-4b-int8"
+              ]
+            ],
+            [
+              "abliterated",
+              "bf16",
+              [
+                "text_encoder-qwen3vl-4b-abliterated-bf16"
+              ]
+            ]
+          ],
+          "parameters": [
+            "text_encoder",
+            "text_encoder_precision"
+          ]
+        },
+        "transformer": {
+          "choices": [
+            [
+              "bf16",
+              [
+                "transformer-flux3-klein-bf16"
+              ]
+            ],
+            [
+              "int8",
+              [
+                "transformer-flux3-klein-int8"
+              ]
+            ],
+            [
+              "nvfp4",
+              [
+                "transformer-flux3-klein-nvfp4"
+              ]
+            ]
+          ],
+          "parameters": [
+            "model_precision"
+          ]
+        },
+        "vae": {
+          "choices": [
+            [
+              "full",
+              [
+                "vae-flux3"
+              ]
+            ]
+          ],
+          "parameters": [
+            "vae_decoder"
+          ]
+        }
+      },
+      "components": [
+        "pipeline-index-flux3-klein"
+      ],
+      "default_guidance_scale": null,
+      "default_resolution_tier": "1K",
+      "default_steps": 16,
+      "distilled": true,
+      "download_gb": 20.4,
+      "family": "flux3",
+      "id": "flux3-klein",
+      "license": "FLUX-Kommunity-License",
+      "license_source": "https://huggingface.co/black-forest-labs/flux-3-image-klein/blob/09561231f44e41381c461caf53d5452005a60ac9/LICENSE.md",
+      "max_reference_images": 10,
+      "memory": {
+        "resident": {
+          "ram_mib": 4096,
+          "vram_mib": 26169
+        },
+        "staged": {
+          "ram_mib": 4096,
+          "vram_mib": 12753
+        },
+        "streamed": {
+          "ram_mib": 14159,
+          "vram_mib": 3160
+        }
+      },
+      "memory_plans": [
+        "resident",
+        "staged",
+        "streamed"
+      ],
+      "status": "implemented",
+      "supported_modes": [
+        "text_to_image",
+        "image_edit"
+      ],
+      "workflow": "flux3-klein"
+    },
+    {
+      "canvas_multiple": 16,
+      "capabilities": [
+        "text_to_image",
+        "image_editing",
+        "multi_reference_editing",
+        "style_lora",
+        "layout_boxes",
+        "negative_prompt"
+      ],
+      "commercial_use": false,
+      "component_options": {
+        "prompt_enhancer": {
+          "choices": [
+            [
+              "off",
+              null,
+              []
+            ],
+            [
+              "official",
+              "int8",
+              [
+                "prompt_upsampler-flux3-pup-int8"
+              ]
+            ],
+            [
+              "official",
+              "w4a8",
+              [
+                "prompt_upsampler-flux3-pup-w4a8"
+              ]
+            ],
+            [
+              "official",
+              "bf16",
+              [
+                "prompt_upsampler-flux3-pup-bf16"
+              ]
+            ],
+            [
+              "abliterated",
+              "bf16",
+              [
+                "prompt_upsampler-flux3-pup-abliterated-bf16"
+              ]
+            ]
+          ],
+          "parameters": [
+            "prompt_enhancer",
+            "prompt_enhancer_precision"
+          ]
+        },
+        "text_encoder": {
+          "choices": [
+            [
+              "official",
+              "bf16",
+              [
+                "text_encoder-qwen3vl-4b-bf16"
+              ]
+            ],
+            [
+              "official",
+              "int8",
+              [
+                "text_encoder-qwen3vl-4b-int8"
+              ]
+            ],
+            [
+              "abliterated",
+              "bf16",
+              [
+                "text_encoder-qwen3vl-4b-abliterated-bf16"
+              ]
+            ]
+          ],
+          "parameters": [
+            "text_encoder",
+            "text_encoder_precision"
+          ]
+        },
+        "transformer": {
+          "choices": [
+            [
+              "bf16",
+              [
+                "transformer-flux3-klein-base-bf16"
+              ]
+            ],
+            [
+              "int8",
+              [
+                "transformer-flux3-klein-base-int8"
+              ]
+            ],
+            [
+              "nvfp4",
+              [
+                "transformer-flux3-klein-base-nvfp4"
+              ]
+            ]
+          ],
+          "parameters": [
+            "model_precision"
+          ]
+        },
+        "vae": {
+          "choices": [
+            [
+              "full",
+              [
+                "vae-flux3"
+              ]
+            ]
+          ],
+          "parameters": [
+            "vae_decoder"
+          ]
+        }
+      },
+      "components": [
+        "pipeline-index-flux3-klein-base"
+      ],
+      "default_guidance_scale": 3.5,
+      "default_resolution_tier": "1K",
+      "default_steps": 50,
+      "distilled": false,
+      "download_gb": 20.4,
+      "family": "flux3",
+      "id": "flux3-klein-base",
+      "license": "FLUX-Kommunity-License",
+      "license_source": "https://huggingface.co/black-forest-labs/flux-3-image-klein/blob/09561231f44e41381c461caf53d5452005a60ac9/LICENSE.md",
+      "max_reference_images": 10,
+      "memory": {
+        "resident": {
+          "ram_mib": 4096,
+          "vram_mib": 26149
+        },
+        "staged": {
+          "ram_mib": 4096,
+          "vram_mib": 12733
+        },
+        "streamed": {
+          "ram_mib": 14159,
+          "vram_mib": 3140
+        }
+      },
+      "memory_plans": [
+        "resident",
+        "staged",
+        "streamed"
+      ],
+      "status": "implemented",
+      "supported_modes": [
+        "text_to_image",
+        "image_edit"
+      ],
+      "workflow": "flux3-klein"
+    }
+  ]
+}

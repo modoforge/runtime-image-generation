@@ -1,0 +1,784 @@
+{
+  "default_model": "moss-image-sft",
+  "features": {
+    "canvas_multiple": 16,
+    "composable_lora_limit": 4,
+    "distilled_models_fix_sampler": false,
+    "max_canvas_pixels": 4194304,
+    "max_edit_input_images": 0,
+    "min_canvas_pixels": 262144,
+    "supported_aspect_ratios": [
+      "1:1",
+      "4:3",
+      "3:4",
+      "3:2",
+      "2:3",
+      "16:9",
+      "9:16",
+      "21:9",
+      "9:21"
+    ],
+    "supported_modes": [
+      "text_to_image"
+    ],
+    "supported_resolution_tiers": [
+      "1M",
+      "1.5M",
+      "2M"
+    ],
+    "supports_batch_editing": false,
+    "supports_batch_submit": false,
+    "supports_callback": false,
+    "supports_edit_bbox": false,
+    "supports_edit_mask": false,
+    "supports_editing": false,
+    "supports_guidance_scale": true,
+    "supports_inference_steps": true,
+    "supports_layout_prompt": true,
+    "supports_lora": true,
+    "supports_negative_prompt": true,
+    "supports_prompt_enhancer": true,
+    "supports_reference_images": false,
+    "supports_seed": true,
+    "supports_skip_layer_guidance": true,
+    "supports_transparent_background": false
+  },
+  "kind": "image-generation",
+  "provider": "moss-image",
+  "sampler": {
+    "default_guidance_scale": 3.0,
+    "default_steps": 50,
+    "default_uncond_skip_layers": [
+      22
+    ],
+    "kind": "flow-match-euler",
+    "max_sequence_length": 4096,
+    "prompt_enhancer": "selected text encoder",
+    "shift": 5.0,
+    "transformer_depth": 42
+  },
+  "server": {
+    "default_concurrency": 1,
+    "protocol": "image-generation-v1",
+    "supports_generation_cancellation": true,
+    "supports_sessions": false,
+    "transport_scope": "local-filesystem"
+  },
+  "supported_components": [
+    {
+      "format": "safetensors",
+      "id": "transformer-base-bf16",
+      "kind": "transformer",
+      "license": "Apache-2.0",
+      "memory": {
+        "activation_per_pixel": 800,
+        "block_mib": 217,
+        "blocks": 42,
+        "stack_mib": 9073,
+        "trunk_mib": 622
+      },
+      "memory_plans": [
+        "resident",
+        "staged",
+        "streamed"
+      ],
+      "precision": "bf16",
+      "size_gb": 10.2,
+      "sources": [
+        {
+          "files": [
+            "config.json",
+            "diffusion_pytorch_model.safetensors.index.json",
+            "diffusion_pytorch_model-00001-of-00003.safetensors",
+            "diffusion_pytorch_model-00002-of-00003.safetensors",
+            "diffusion_pytorch_model-00003-of-00003.safetensors"
+          ],
+          "repo": "OpenMOSS-Team/MOSS-Image-Base",
+          "revision": "85975793d8b3d432f1b6e27f352abaa4c2a4c0d3",
+          "subfolder": "transformer"
+        }
+      ],
+      "workflow": "base"
+    },
+    {
+      "format": "comfy",
+      "id": "transformer-base-int8",
+      "kind": "transformer",
+      "license": "Apache-2.0",
+      "memory": {
+        "activation_per_pixel": 800,
+        "block_mib": 109,
+        "blocks": 42,
+        "stack_mib": 4542,
+        "trunk_mib": 622
+      },
+      "memory_plans": [
+        "resident",
+        "staged",
+        "streamed"
+      ],
+      "precision": "int8",
+      "quantization": "int8_convrot",
+      "size_gb": 5.4,
+      "sources": [
+        {
+          "files": [
+            "moss_image_base_int8_convrot.safetensors"
+          ],
+          "repo": "Comfy-Org/MOSS-Image",
+          "revision": "2929efe3cdd506c0a430bcfca70a9a8d805cc095",
+          "subfolder": "diffusion_models"
+        },
+        {
+          "files": [
+            "config.json"
+          ],
+          "repo": "OpenMOSS-Team/MOSS-Image-Base",
+          "revision": "85975793d8b3d432f1b6e27f352abaa4c2a4c0d3",
+          "subfolder": "transformer"
+        }
+      ],
+      "workflow": "base"
+    },
+    {
+      "format": "safetensors",
+      "id": "transformer-sft-bf16",
+      "kind": "transformer",
+      "license": "Apache-2.0",
+      "memory": {
+        "activation_per_pixel": 800,
+        "block_mib": 217,
+        "blocks": 42,
+        "stack_mib": 9073,
+        "trunk_mib": 622
+      },
+      "memory_plans": [
+        "resident",
+        "staged",
+        "streamed"
+      ],
+      "precision": "bf16",
+      "size_gb": 10.2,
+      "sources": [
+        {
+          "files": [
+            "config.json",
+            "diffusion_pytorch_model.safetensors.index.json",
+            "diffusion_pytorch_model-00001-of-00003.safetensors",
+            "diffusion_pytorch_model-00002-of-00003.safetensors",
+            "diffusion_pytorch_model-00003-of-00003.safetensors"
+          ],
+          "repo": "OpenMOSS-Team/MOSS-Image-SFT",
+          "revision": "f972bd4b4b9e3852133cc5da954d87bc32cd8fb9",
+          "subfolder": "transformer"
+        }
+      ],
+      "workflow": "sft"
+    },
+    {
+      "format": "comfy",
+      "id": "transformer-sft-int8",
+      "kind": "transformer",
+      "license": "Apache-2.0",
+      "memory": {
+        "activation_per_pixel": 800,
+        "block_mib": 109,
+        "blocks": 42,
+        "stack_mib": 4542,
+        "trunk_mib": 622
+      },
+      "memory_plans": [
+        "resident",
+        "staged",
+        "streamed"
+      ],
+      "precision": "int8",
+      "quantization": "int8_convrot",
+      "size_gb": 5.4,
+      "sources": [
+        {
+          "files": [
+            "moss_image_sft_int8_convrot.safetensors"
+          ],
+          "repo": "Comfy-Org/MOSS-Image",
+          "revision": "2929efe3cdd506c0a430bcfca70a9a8d805cc095",
+          "subfolder": "diffusion_models"
+        },
+        {
+          "files": [
+            "config.json"
+          ],
+          "repo": "OpenMOSS-Team/MOSS-Image-SFT",
+          "revision": "f972bd4b4b9e3852133cc5da954d87bc32cd8fb9",
+          "subfolder": "transformer"
+        }
+      ],
+      "workflow": "sft"
+    },
+    {
+      "format": "safetensors",
+      "id": "text_encoder-qwen3.5-9b-bf16",
+      "kind": "text_encoder",
+      "license": "Apache-2.0",
+      "memory": {
+        "activation_mib": 1024,
+        "block_mib": 417,
+        "blocks": 32,
+        "stack_mib": 13199,
+        "trunk_mib": 2810
+      },
+      "memory_plans": [
+        "resident",
+        "staged",
+        "streamed"
+      ],
+      "precision": "bf16",
+      "roles": {
+        "generator": {
+          "memory": {
+            "activation_mib": 3072,
+            "block_mib": 417,
+            "blocks": 32,
+            "stack_mib": 13199,
+            "trunk_mib": 4750
+          },
+          "memory_plans": [
+            "resident",
+            "staged"
+          ]
+        }
+      },
+      "size_gb": 19.3,
+      "sources": [
+        {
+          "files": [
+            "qwen3.5_9b_bf16.safetensors"
+          ],
+          "repo": "Comfy-Org/MOSS-Image",
+          "revision": "2929efe3cdd506c0a430bcfca70a9a8d805cc095",
+          "subfolder": "text_encoders"
+        },
+        {
+          "files": [
+            "config.json"
+          ],
+          "repo": "OpenMOSS-Team/MOSS-Image-Base",
+          "revision": "85975793d8b3d432f1b6e27f352abaa4c2a4c0d3",
+          "subfolder": "text_encoder"
+        }
+      ],
+      "variant": "official"
+    },
+    {
+      "format": "comfy",
+      "id": "text_encoder-qwen3.5-9b-int8",
+      "kind": "text_encoder",
+      "license": "Apache-2.0",
+      "memory": {
+        "activation_mib": 1024,
+        "block_mib": 209,
+        "blocks": 32,
+        "stack_mib": 6612,
+        "trunk_mib": 2419
+      },
+      "memory_plans": [
+        "resident",
+        "staged",
+        "streamed"
+      ],
+      "precision": "int8",
+      "quantization": "int8_convrot",
+      "roles": {
+        "generator": {
+          "memory": {
+            "activation_mib": 3072,
+            "block_mib": 209,
+            "blocks": 32,
+            "stack_mib": 6612,
+            "trunk_mib": 3390
+          },
+          "memory_plans": [
+            "resident",
+            "staged"
+          ]
+        }
+      },
+      "size_gb": 9.7,
+      "sources": [
+        {
+          "files": [
+            "qwen3.5_9b_int8_convrot.safetensors"
+          ],
+          "repo": "Comfy-Org/MOSS-Image",
+          "revision": "2929efe3cdd506c0a430bcfca70a9a8d805cc095",
+          "subfolder": "text_encoders"
+        },
+        {
+          "files": [
+            "config.json"
+          ],
+          "repo": "OpenMOSS-Team/MOSS-Image-Base",
+          "revision": "85975793d8b3d432f1b6e27f352abaa4c2a4c0d3",
+          "subfolder": "text_encoder"
+        }
+      ],
+      "variant": "official"
+    },
+    {
+      "format": "comfy",
+      "id": "text_encoder-qwen3.5-9b-w4a8",
+      "kind": "text_encoder",
+      "license": "Apache-2.0",
+      "memory": {
+        "activation_mib": 1024,
+        "block_mib": 118,
+        "blocks": 32,
+        "stack_mib": 3728,
+        "trunk_mib": 2810
+      },
+      "memory_plans": [
+        "resident",
+        "staged",
+        "streamed"
+      ],
+      "precision": "w4a8",
+      "quantization": "w4a8_gptq",
+      "roles": {
+        "generator": {
+          "memory": {
+            "activation_mib": 3072,
+            "block_mib": 118,
+            "blocks": 32,
+            "stack_mib": 3728,
+            "trunk_mib": 3781
+          },
+          "memory_plans": [
+            "resident",
+            "staged"
+          ]
+        }
+      },
+      "size_gb": 7.3,
+      "sources": [
+        {
+          "files": [
+            "qwen3.5_9b_w4a8_gptq.safetensors"
+          ],
+          "repo": "Comfy-Org/MOSS-Image",
+          "revision": "2929efe3cdd506c0a430bcfca70a9a8d805cc095",
+          "subfolder": "text_encoders"
+        },
+        {
+          "files": [
+            "config.json"
+          ],
+          "repo": "OpenMOSS-Team/MOSS-Image-Base",
+          "revision": "85975793d8b3d432f1b6e27f352abaa4c2a4c0d3",
+          "subfolder": "text_encoder"
+        }
+      ],
+      "variant": "official"
+    },
+    {
+      "format": "safetensors",
+      "id": "text_encoder-heretic-bf16",
+      "kind": "text_encoder",
+      "license": "Apache-2.0",
+      "memory": {
+        "activation_mib": 1024,
+        "block_mib": 417,
+        "blocks": 32,
+        "stack_mib": 13199,
+        "trunk_mib": 2810
+      },
+      "memory_plans": [
+        "resident",
+        "staged",
+        "streamed"
+      ],
+      "precision": "bf16",
+      "roles": {
+        "generator": {
+          "memory": {
+            "activation_mib": 3072,
+            "block_mib": 417,
+            "blocks": 32,
+            "stack_mib": 13199,
+            "trunk_mib": 4750
+          },
+          "memory_plans": [
+            "resident",
+            "staged"
+          ]
+        }
+      },
+      "size_gb": 19.3,
+      "sources": [
+        {
+          "files": [
+            "config.json",
+            "model.safetensors.index.json",
+            "heretic_merge_info.json",
+            "model.safetensors-00001-of-00004.safetensors",
+            "model.safetensors-00002-of-00004.safetensors",
+            "model.safetensors-00003-of-00004.safetensors",
+            "model.safetensors-00004-of-00004.safetensors"
+          ],
+          "repo": "pottokao/MOSS-Image-Text-Encoder-Heretic",
+          "revision": "9f4a2b4034a87b04a9d51904fd8084edfa11cf29",
+          "subfolder": ""
+        }
+      ],
+      "variant": "heretic"
+    },
+    {
+      "format": "comfy",
+      "id": "text_encoder-heretic-int8",
+      "kind": "text_encoder",
+      "license": "Apache-2.0",
+      "memory": {
+        "activation_mib": 1024,
+        "block_mib": 209,
+        "blocks": 32,
+        "stack_mib": 6612,
+        "trunk_mib": 2419
+      },
+      "memory_plans": [
+        "resident",
+        "staged",
+        "streamed"
+      ],
+      "precision": "int8",
+      "quantization": "int8_convrot",
+      "roles": {
+        "generator": {
+          "memory": {
+            "activation_mib": 3072,
+            "block_mib": 209,
+            "blocks": 32,
+            "stack_mib": 6612,
+            "trunk_mib": 3390
+          },
+          "memory_plans": [
+            "resident",
+            "staged"
+          ]
+        }
+      },
+      "size_gb": 9.7,
+      "sources": [
+        {
+          "files": [
+            "moss_te_heretic_full_int8_convrot.safetensors"
+          ],
+          "repo": "pottokao/MOSS-Image-Text-Encoder-Heretic",
+          "revision": "9f4a2b4034a87b04a9d51904fd8084edfa11cf29",
+          "subfolder": "int8"
+        },
+        {
+          "files": [
+            "config.json",
+            "heretic_merge_info.json"
+          ],
+          "repo": "pottokao/MOSS-Image-Text-Encoder-Heretic",
+          "revision": "9f4a2b4034a87b04a9d51904fd8084edfa11cf29",
+          "subfolder": ""
+        }
+      ],
+      "variant": "heretic"
+    },
+    {
+      "format": "diffusers",
+      "id": "tokenizer",
+      "kind": "tokenizer",
+      "license": "Apache-2.0",
+      "sources": [
+        {
+          "files": [
+            "chat_template.jinja",
+            "tokenizer.json",
+            "tokenizer_config.json"
+          ],
+          "repo": "OpenMOSS-Team/MOSS-Image-Base",
+          "revision": "85975793d8b3d432f1b6e27f352abaa4c2a4c0d3",
+          "subfolder": "tokenizer"
+        }
+      ]
+    },
+    {
+      "format": "safetensors",
+      "id": "vae",
+      "kind": "vae",
+      "license": "Apache-2.0",
+      "memory": {
+        "activation_per_pixel": 6000,
+        "mib": 238,
+        "tile_sides": [
+          1024,
+          512,
+          256
+        ]
+      },
+      "memory_plans": [
+        "resident",
+        "staged"
+      ],
+      "size_gb": 0.25,
+      "sources": [
+        {
+          "files": [
+            "config.json",
+            "diffusion_pytorch_model.safetensors"
+          ],
+          "repo": "OpenMOSS-Team/MOSS-Image-Base",
+          "revision": "85975793d8b3d432f1b6e27f352abaa4c2a4c0d3",
+          "subfolder": "vae"
+        }
+      ]
+    },
+    {
+      "format": "diffusers",
+      "id": "scheduler",
+      "kind": "scheduler",
+      "license": "Apache-2.0",
+      "sources": [
+        {
+          "files": [
+            "scheduler_config.json"
+          ],
+          "repo": "OpenMOSS-Team/MOSS-Image-Base",
+          "revision": "85975793d8b3d432f1b6e27f352abaa4c2a4c0d3",
+          "subfolder": "scheduler"
+        }
+      ]
+    }
+  ],
+  "supported_models": [
+    {
+      "canvas_multiple": 16,
+      "capabilities": [
+        "text_to_image",
+        "layout_prompt",
+        "negative_prompt",
+        "skip_layer_guidance",
+        "style_lora"
+      ],
+      "commercial_use": true,
+      "component_options": {
+        "text_encoder": {
+          "choices": [
+            [
+              "official",
+              "int8",
+              [
+                "text_encoder-qwen3.5-9b-int8"
+              ]
+            ],
+            [
+              "official",
+              "bf16",
+              [
+                "text_encoder-qwen3.5-9b-bf16"
+              ]
+            ],
+            [
+              "official",
+              "w4a8",
+              [
+                "text_encoder-qwen3.5-9b-w4a8"
+              ]
+            ],
+            [
+              "heretic",
+              "int8",
+              [
+                "text_encoder-heretic-int8"
+              ]
+            ],
+            [
+              "heretic",
+              "bf16",
+              [
+                "text_encoder-heretic-bf16"
+              ]
+            ]
+          ],
+          "parameters": [
+            "text_encoder",
+            "text_encoder_precision"
+          ]
+        },
+        "transformer": {
+          "choices": [
+            [
+              "int8",
+              [
+                "transformer-base-int8"
+              ]
+            ],
+            [
+              "bf16",
+              [
+                "transformer-base-bf16"
+              ]
+            ]
+          ],
+          "parameters": [
+            "model_precision"
+          ]
+        }
+      },
+      "components": [
+        "tokenizer",
+        "vae",
+        "scheduler"
+      ],
+      "default_guidance_scale": 3.0,
+      "default_resolution_tier": "1M",
+      "default_steps": 50,
+      "distilled": false,
+      "download_gb": 15.3,
+      "id": "moss-image-base",
+      "license": "Apache-2.0",
+      "license_source": "https://huggingface.co/OpenMOSS-Team/MOSS-Image-Base/blob/85975793d8b3d432f1b6e27f352abaa4c2a4c0d3/LICENSE",
+      "memory": {
+        "resident": {
+          "ram_mib": 4096,
+          "vram_mib": 21201
+        },
+        "staged": {
+          "ram_mib": 4096,
+          "vram_mib": 10823
+        },
+        "streamed": {
+          "ram_mib": 8638,
+          "vram_mib": 4629
+        }
+      },
+      "memory_plans": [
+        "resident",
+        "staged",
+        "streamed"
+      ],
+      "source": "https://huggingface.co/OpenMOSS-Team/MOSS-Image-Base/tree/85975793d8b3d432f1b6e27f352abaa4c2a4c0d3",
+      "status": "implemented",
+      "supported_modes": [
+        "text_to_image"
+      ],
+      "workflow": "base"
+    },
+    {
+      "canvas_multiple": 16,
+      "capabilities": [
+        "text_to_image",
+        "layout_prompt",
+        "negative_prompt",
+        "skip_layer_guidance",
+        "style_lora"
+      ],
+      "commercial_use": true,
+      "component_options": {
+        "text_encoder": {
+          "choices": [
+            [
+              "official",
+              "int8",
+              [
+                "text_encoder-qwen3.5-9b-int8"
+              ]
+            ],
+            [
+              "official",
+              "bf16",
+              [
+                "text_encoder-qwen3.5-9b-bf16"
+              ]
+            ],
+            [
+              "official",
+              "w4a8",
+              [
+                "text_encoder-qwen3.5-9b-w4a8"
+              ]
+            ],
+            [
+              "heretic",
+              "int8",
+              [
+                "text_encoder-heretic-int8"
+              ]
+            ],
+            [
+              "heretic",
+              "bf16",
+              [
+                "text_encoder-heretic-bf16"
+              ]
+            ]
+          ],
+          "parameters": [
+            "text_encoder",
+            "text_encoder_precision"
+          ]
+        },
+        "transformer": {
+          "choices": [
+            [
+              "int8",
+              [
+                "transformer-sft-int8"
+              ]
+            ],
+            [
+              "bf16",
+              [
+                "transformer-sft-bf16"
+              ]
+            ]
+          ],
+          "parameters": [
+            "model_precision"
+          ]
+        }
+      },
+      "components": [
+        "tokenizer",
+        "vae",
+        "scheduler"
+      ],
+      "default_guidance_scale": 3.0,
+      "default_resolution_tier": "1M",
+      "default_steps": 50,
+      "distilled": false,
+      "download_gb": 15.3,
+      "id": "moss-image-sft",
+      "license": "Apache-2.0",
+      "license_source": "https://huggingface.co/OpenMOSS-Team/MOSS-Image-Base/blob/85975793d8b3d432f1b6e27f352abaa4c2a4c0d3/LICENSE",
+      "memory": {
+        "resident": {
+          "ram_mib": 4096,
+          "vram_mib": 21201
+        },
+        "staged": {
+          "ram_mib": 4096,
+          "vram_mib": 10823
+        },
+        "streamed": {
+          "ram_mib": 8638,
+          "vram_mib": 4629
+        }
+      },
+      "memory_plans": [
+        "resident",
+        "staged",
+        "streamed"
+      ],
+      "source": "https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT/tree/f972bd4b4b9e3852133cc5da954d87bc32cd8fb9",
+      "status": "implemented",
+      "supported_modes": [
+        "text_to_image"
+      ],
+      "workflow": "sft"
+    }
+  ]
+}
