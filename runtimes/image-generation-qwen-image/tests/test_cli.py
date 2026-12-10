@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -376,7 +377,8 @@ def test_derived_build_tooling_is_gone() -> None:
 
 def test_management_commands_run_in_subprocess(tmp_path: Path) -> None:
     env = {"MODOFORGE_MODELS_DIR": str(tmp_path), "PATH": "/usr/bin:/bin"}
-    env["PYTHONPATH"] = str(PACKAGE.parent)
+    common_src = PACKAGE.parents[3] / "runtime-common" / "src"
+    env["PYTHONPATH"] = os.pathsep.join((str(PACKAGE.parent), str(common_src)))
     result = subprocess.run(
         [sys.executable, "-m", "modoforge_image_generation_qwen_image_runtime", "loras", "list"],
         check=False, capture_output=True, text=True, env=env,

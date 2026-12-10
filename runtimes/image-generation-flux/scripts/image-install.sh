@@ -61,6 +61,20 @@ PY
   exit 64
 }
 
+RUNTIME_COMMON_ROOT="${MODOFORGE_RUNTIME_COMMON_ROOT:-}"
+if [[ -z "${RUNTIME_COMMON_ROOT}" ]]; then
+    for candidate in "${PACKAGE_ROOT}/../../runtime-common" "${PACKAGE_ROOT}/../runtime-common" "${PACKAGE_ROOT}/runtime-common"; do
+        if [[ -f "${candidate}/pyproject.toml" ]]; then
+            RUNTIME_COMMON_ROOT="${candidate}"
+            break
+        fi
+    done
+fi
+[[ -n "${RUNTIME_COMMON_ROOT}" && -f "${RUNTIME_COMMON_ROOT}/pyproject.toml" ]] || {
+    echo "runtime-common sources are required; set MODOFORGE_RUNTIME_COMMON_ROOT to their directory" >&2
+    exit 64
+}
+
 HOOK="${PACKAGE_ROOT}/scripts/image-install-hook.sh"
 image_apt_update() {
     if [[ "${IMAGE_APT_UPDATED}" == "0" ]]; then
@@ -392,7 +406,7 @@ install_args=(--constraint "${GENERATED_CONSTRAINTS}" --report "${REPORT}")
 
 target="${PACKAGE_ROOT}"
 [[ -z "${EXTRA}" ]] || target="${PACKAGE_ROOT}[${EXTRA}]"
-"${IMAGE_PYTHON}" -m pip install "${install_args[@]}" "${target}"
+"${IMAGE_PYTHON}" -m pip install "${install_args[@]}" "${RUNTIME_COMMON_ROOT}" "${target}"
 
 REPORT="${REPORT}" "${IMAGE_PYTHON}" - <<'PY'
 import json

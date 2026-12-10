@@ -1,6 +1,6 @@
 [build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"
+requires = ["uv_build>=0.10,<0.12"]
+build-backend = "uv_build"
 
 [project]
 name = "modoforge-image-generation-moss-image-runtime"
@@ -10,7 +10,8 @@ requires-python = ">=3.12,<3.13"
 license = { text = "Apache-2.0" }
 authors = [{ name = "ModoForge" }]
 dependencies = [
-    "comfy-kitchen>=0.2.41",
+    "modoforge-runtime-common==0.1.0",
+    "comfy-kitchen==0.2.42",
     "fastapi>=0.115,<1",
     "huggingface-hub==2.5.0",
     "pydantic>=2.8,<3",
@@ -35,10 +36,5 @@ test = [
 [project.scripts]
 modoforge-image-generation-moss-image-runtime = "modoforge_image_generation_moss_image_runtime.cli:main"
 
-[tool.hatch.build.targets.wheel]
-packages = [
-    "src/modoforge_image_generation_moss_image_runtime",
-    "src/modoforge_runtime_protocol",
-    "src/modoforge_runtime_common",
-    "src/modoforge_runtime_server_common",
-]
+[tool.uv.sources]
+modoforge-runtime-common = { path = "../../runtime-common" }

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 import tomllib
@@ -107,14 +108,13 @@ def test_runtime_and_cli_use_canonical_architecture() -> None:
             parser.parse_args(["generate", "--prompt", "p", "--output", "/tmp/o.png", flag, "1"])
 
 
-def test_wheel_ships_the_runtime_and_the_shared_packages() -> None:
+def test_runtime_uses_the_local_shared_package() -> None:
     project = tomllib.loads((RUNTIME_DIR / "pyproject.toml").read_text(encoding="utf-8"))
-    packages = project["tool"]["hatch"]["build"]["targets"]["wheel"]["packages"]
-    assert packages == [
-        "src/modoforge_image_generation_minimax_h3_runtime", "src/modoforge_runtime_protocol",
-        "src/modoforge_runtime_common", "src/modoforge_runtime_server_common",
-    ]
-    assert all((RUNTIME_DIR / package / "__init__.py").is_file() for package in packages)
+    assert "modoforge-runtime-common==0.1.0" in project["project"]["dependencies"]
+    assert project["tool"]["uv"]["sources"]["modoforge-runtime-common"] == {
+        "path": "../../runtime-common",
+    }
+    assert not list((RUNTIME_DIR / "src").glob("modoforge_runtime_*"))
     assert project["project"]["scripts"] == {
         "modoforge-image-generation-minimax-h3-runtime": "modoforge_image_generation_minimax_h3_runtime.cli:main",
     }
@@ -469,7 +469,8 @@ def test_pull_links_conditioner_files_the_video_runtime_holds(tmp_path: Path, mo
 
 def test_management_commands_run_in_subprocess(tmp_path: Path) -> None:
     env = {"MODOFORGE_MODELS_DIR": str(tmp_path), "PATH": "/usr/bin:/bin"}
-    env["PYTHONPATH"] = str(PACKAGE.parent)
+    common_src = PACKAGE.parents[3] / "runtime-common" / "src"
+    env["PYTHONPATH"] = os.pathsep.join((str(PACKAGE.parent), str(common_src)))
     result = subprocess.run(
         [sys.executable, "-m", "modoforge_image_generation_minimax_h3_runtime", "loras", "list"],
         check=False, capture_output=True, text=True, env=env,

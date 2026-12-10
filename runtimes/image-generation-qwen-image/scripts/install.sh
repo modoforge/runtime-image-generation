@@ -41,7 +41,7 @@ runtime_install_dependencies() {
   installer_venv_pip install --upgrade pip wheel || return $?
   installer_venv_pip install --index-url "${MODOFORGE_PYTORCH_INDEX_BASE}/${CUDA_TAG}" \
     "torch==${QWEN_IMAGE_TORCH_VERSION}" "torchvision==${QWEN_IMAGE_TORCHVISION_VERSION}" || return $?
-  installer_venv_pip install "${PACKAGE_ROOT}[inference]" \
+  installer_venv_pip install "${RUNTIME_COMMON_ROOT}" "${PACKAGE_ROOT}[inference]" \
     "torch==${QWEN_IMAGE_TORCH_VERSION}" "torchvision==${QWEN_IMAGE_TORCHVISION_VERSION}" || return $?
 }
 
@@ -54,5 +54,7 @@ runtime_print_summary_extra() {
   echo "with its prompt rewriters:   ${BIN_DIR}/models-pull --model qwen-image-2.1-turbo --prompt-enhancer official"
 }
 
-source "$(dirname "$0")/install-common.sh"
+RUNTIME_COMMON_ROOT="${MODOFORGE_RUNTIME_COMMON_ROOT:-$(dirname "$0")/../../../runtime-common}"
+RUNTIME_COMMON_ROOT="$(cd "${RUNTIME_COMMON_ROOT}" && pwd)"
+source "${RUNTIME_COMMON_ROOT}/scripts/install.sh"
 installer_main "$@"

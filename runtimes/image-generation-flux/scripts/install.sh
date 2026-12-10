@@ -41,7 +41,7 @@ runtime_install_dependencies() {
   installer_venv_pip install --upgrade pip wheel || return $?
   installer_venv_pip install --index-url "${MODOFORGE_PYTORCH_INDEX_BASE}/${CUDA_TAG}" \
     "torch==${FLUX_TORCH_VERSION}" "torchvision==${FLUX_TORCHVISION_VERSION}" || return $?
-  installer_venv_pip install "${PACKAGE_ROOT}[inference]" \
+  installer_venv_pip install "${RUNTIME_COMMON_ROOT}" "${PACKAGE_ROOT}[inference]" \
     "torch==${FLUX_TORCH_VERSION}" "torchvision==${FLUX_TORCHVISION_VERSION}" || return $?
 }
 
@@ -56,5 +56,7 @@ runtime_print_summary_extra() {
   echo "other weights, by option:        ${BIN_DIR}/models-pull --model flux3-klein --model-precision int8 --text-encoder-precision int8 --prompt-enhancer official"
 }
 
-source "$(dirname "$0")/install-common.sh"
+RUNTIME_COMMON_ROOT="${MODOFORGE_RUNTIME_COMMON_ROOT:-$(dirname "$0")/../../../runtime-common}"
+RUNTIME_COMMON_ROOT="$(cd "${RUNTIME_COMMON_ROOT}" && pwd)"
+source "${RUNTIME_COMMON_ROOT}/scripts/install.sh"
 installer_main "$@"
