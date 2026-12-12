@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 from modoforge_image_generation_minimax_h3_runtime import manifest
-from modoforge_image_generation_minimax_h3_runtime.errors import InvalidArgumentError
+from modoforge_runtime_common.errors import InvalidArgumentError
 from modoforge_image_generation_minimax_h3_runtime.providers import canvas, lora
 from modoforge_runtime_common.lora import LoraRecord, LoraSource
 

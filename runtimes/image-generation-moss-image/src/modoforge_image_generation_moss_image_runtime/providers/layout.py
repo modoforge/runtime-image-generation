@@ -17,7 +17,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from modoforge_image_generation_moss_image_runtime.errors import InvalidArgumentError
+from modoforge_runtime_common.errors import InvalidArgumentError
 from modoforge_image_generation_moss_image_runtime.manifest import CANVAS_MULTIPLE
 
 DRAFT_FIELDS = frozenset({"width", "height", "bbox_coord_space", "bbox_format", "summary", "items"})

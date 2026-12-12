@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from modoforge_runtime_common.device import resolve_device as resolve_common_device
 
-from modoforge_image_generation_qwen_image_runtime.errors import InvalidArgumentError
+from modoforge_runtime_common.errors import InvalidArgumentError
 
 SUPPORTED_DEVICES = frozenset({"cuda"})
 

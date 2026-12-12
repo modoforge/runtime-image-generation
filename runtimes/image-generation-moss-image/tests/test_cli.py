@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import os
 import subprocess
+import tomllib
 import sys
 from pathlib import Path
 
@@ -80,10 +81,11 @@ def test_runtime_and_cli_use_canonical_architecture() -> None:
     assert RUNTIME.models_root.name == "image_generation_moss_image"
     assert RUNTIME.provider_identities() == (("image-generation", "moss-image"),)
     assert isinstance(cli.build_cli(), RuntimeCLI)
-    for name in ("runtime.py", "param.py", "manifest.py", "cli.py", "device.py", "errors.py"):
+    for name in ("runtime.py", "param.py", "manifest.py", "cli.py", "device.py"):
         assert (PACKAGE / name).is_file()
+    assert not (PACKAGE / "errors.py").exists()
     for name in (
-        "base.py", "components.py", "lora.py", "canvas.py", "layout.py",
+        "provider.py", "components.py", "lora.py", "canvas.py", "layout.py",
         "moss_pipeline.py", "prompt_enhancer.py", "request.py", "weights.py",
     ):
         assert (PACKAGE / "providers" / name).is_file()
@@ -327,7 +329,9 @@ def test_models_prefetch_downloads_the_default_options_of_the_default_model(mode
     assert _downloaded(models_root) == {
         "transformer-sft-int8", "text_encoder-qwen3.5-9b-int8", "tokenizer", "vae", "scheduler",
     }
-    assert cli.main(["models", "prefetch", "--providers", "image-generation:nope"]) == 20
+    with pytest.raises(SystemExit) as exc:
+        cli.main(["models", "prefetch", "--providers", "image-generation:nope"])
+    assert exc.value.code == 2
 
 
 def test_components_are_fetched_from_their_pinned_sources(tmp_path: Path, requested: list) -> None:
@@ -353,14 +357,15 @@ def test_components_are_fetched_from_their_pinned_sources(tmp_path: Path, reques
 
 
 def test_install_script_declares_cu130_and_launchers() -> None:
-    script = PACKAGE.parents[1] / "scripts" / "install.sh"
+    script = PACKAGE.parents[1] / "scripts" / "install" / "install.sh"
+    deps_script = PACKAGE.parents[1] / "scripts" / "install" / "deps" / "deps.sh"
+    check_py = PACKAGE.parents[1] / "scripts" / "install" / "deps" / "check_comfy_kitchen.py"
     assert subprocess.run(["bash", "-n", str(script)], check=False, capture_output=True).returncode == 0
-    text = script.read_text(encoding="utf-8")
-    assert 'RUNTIME_DEFAULT_CUDA_TAG="cu130"' in text and "RUNTIME_CUDA_TAGS=(cu130)" in text
-    assert "import comfy_kitchen" in text
-    for launcher in ("generate", "server", "doctor", "providers", "manifest", "models-list", "models-pull", "models-prefetch", "loras"):
-        assert f"  {launcher} " in text
+    assert subprocess.run(["bash", "-n", str(deps_script)], check=False, capture_output=True).returncode == 0
+    assert "import comfy_kitchen" in check_py.read_text(encoding="utf-8")
     pyproject = (PACKAGE.parents[1] / "pyproject.toml").read_text(encoding="utf-8")
+    cuda = tomllib.loads(pyproject)["tool"]["modoforge"]["runtime"]["cuda"]
+    assert cuda["default-tag"] == "cu130" and cuda["tags"] == ["cu130"]
     dependencies = pyproject.split("[project.optional-dependencies]")[0]
     assert '"comfy-kitchen==0.2.42"' in dependencies
 

@@ -12,7 +12,7 @@ from modoforge_image_generation_qwen_image_runtime import manifest
 from modoforge_image_generation_qwen_image_runtime.commands import (
     server as server_command,
 )
-from modoforge_image_generation_qwen_image_runtime.errors import (
+from modoforge_runtime_common.errors import (
     InvalidArgumentError,
     MissingDependencyError,
     ProviderExecutionError,

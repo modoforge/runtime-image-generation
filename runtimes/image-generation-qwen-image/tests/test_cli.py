@@ -79,10 +79,11 @@ def test_runtime_and_cli_use_canonical_architecture() -> None:
     assert RUNTIME.models_root.name == "image_generation_qwen_image"
     assert RUNTIME.provider_identities() == (("image-generation", "qwen-image-2.1"),)
     assert isinstance(cli.build_cli(), RuntimeCLI)
-    for name in ("runtime.py", "param.py", "manifest.py", "cli.py", "device.py", "errors.py"):
+    for name in ("runtime.py", "param.py", "manifest.py", "cli.py", "device.py"):
         assert (PACKAGE / name).is_file()
+    assert not (PACKAGE / "errors.py").exists()
     for name in (
-        "base.py", "components.py", "lora.py", "canvas.py", "weights.py", "request.py",
+        "provider.py", "components.py", "lora.py", "canvas.py", "weights.py", "request.py",
     ):
         assert (PACKAGE / "providers" / name).is_file()
     # Component downloads and the ``models`` download commands live in runtime-common.
@@ -343,7 +344,9 @@ def test_models_pull_downloads_what_the_options_select_and_named_components(mode
 def test_models_prefetch_downloads_the_default_options_of_the_default_model(models_root: Path, requested: list) -> None:
     assert cli.main(["models", "prefetch"]) == 0
     assert _downloaded(models_root) == set(CATALOG.select(manifest.DEFAULT_MODEL, {})[1].values())
-    assert cli.main(["models", "prefetch", "--providers", "image-generation:nope"]) == 20
+    with pytest.raises(SystemExit) as exc:
+        cli.main(["models", "prefetch", "--providers", "image-generation:nope"])
+    assert exc.value.code == 2
 
 
 def test_components_are_fetched_from_their_pinned_sources(tmp_path: Path, requested: list) -> None:

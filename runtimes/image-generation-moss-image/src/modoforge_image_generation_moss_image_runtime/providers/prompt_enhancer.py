@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import re
 
-from modoforge_image_generation_moss_image_runtime.errors import ProviderExecutionError
+from modoforge_runtime_common.errors import ProviderExecutionError
 
 SYSTEM_PROMPT = """You expand image-generation requests into detailed captions for the MOSS-Image text-to-image model.
 

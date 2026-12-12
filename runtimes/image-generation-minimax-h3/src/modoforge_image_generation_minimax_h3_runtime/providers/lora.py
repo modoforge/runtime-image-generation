@@ -22,7 +22,7 @@ from modoforge_runtime_common.lora import (
     sniff_lora_format,
 )
 
-from modoforge_image_generation_minimax_h3_runtime.errors import InvalidArgumentError
+from modoforge_runtime_common.errors import InvalidArgumentError
 from modoforge_image_generation_minimax_h3_runtime.manifest import (
     COMPOSABLE_STACK_LIMIT,
     LORA_CATEGORIES,

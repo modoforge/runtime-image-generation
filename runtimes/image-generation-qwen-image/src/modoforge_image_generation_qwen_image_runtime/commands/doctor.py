@@ -26,13 +26,13 @@ def check_runtime(_args: argparse.Namespace) -> int:
     return 0
 
 
-def check_kernels(_args: argparse.Namespace) -> int:
+def check_kernels(args: argparse.Namespace) -> int:
     """Quantized components need comfy-kitchen; formats without a native kernel here run through dequantization."""
     try:
         report = kernel_report()
     except ImportError:
         print("comfy-kitchen: MISSING (quantized components unavailable)")
-        return 0
+        return 1 if args.environment_only else 0
     backends = ", ".join(sorted(name for name, available in report["backends"].items() if available)) or "none"
     native = ", ".join(report["native"]) or "none"
     fallback = ", ".join(report["fallback"]) or "none"
@@ -58,17 +58,18 @@ def check_memory_plans(_args: argparse.Namespace) -> int:
     return check_plan_requirements(f"model {DEFAULT_MODEL}", MODELS_BY_ID[DEFAULT_MODEL]["memory"])
 
 
-def check_providers(_args: argparse.Namespace) -> int:
+def check_providers(args: argparse.Namespace) -> int:
     result = 0
     for name in PROVIDER_NAMES:
-        ok, message = get_qwen_image_provider(name).health_check()
+        ok, message = get_qwen_image_provider(name).health_check(environment_only=args.environment_only)
         print(f"provider {name}: {'OK' if ok else 'MISSING'} ({message})")
         if not ok:
             result = 1
     return result
 
 
+ENVIRONMENT_CHECKS = (check_runtime, check_kernels, check_providers)
 CHECKS = (check_runtime, check_kernels, check_models, check_loras, check_memory, check_memory_plans, check_providers)
 
 
-__all__ = ["CHECKS"]
+__all__ = ["CHECKS", "ENVIRONMENT_CHECKS"]

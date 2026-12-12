@@ -12,7 +12,7 @@ import math
 from collections.abc import Sequence
 from pathlib import Path
 
-from modoforge_image_generation_minimax_h3_runtime.errors import InvalidArgumentError
+from modoforge_runtime_common.errors import InvalidArgumentError
 from modoforge_image_generation_minimax_h3_runtime.manifest import (
     ASPECT_RATIOS,
     CANVAS_MULTIPLE,

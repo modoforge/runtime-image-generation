@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from modoforge_image_generation_flux_runtime.errors import InvalidArgumentError
+from modoforge_runtime_common.errors import InvalidArgumentError
 from modoforge_image_generation_flux_runtime.manifest import PROVIDER
-from modoforge_image_generation_flux_runtime.providers.base import (
+from modoforge_image_generation_flux_runtime.providers.provider import (
     FluxEngine,
     FluxProvider,
 )

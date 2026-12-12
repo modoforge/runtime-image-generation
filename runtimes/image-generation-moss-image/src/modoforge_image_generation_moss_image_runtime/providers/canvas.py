@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import math
 
-from modoforge_image_generation_moss_image_runtime.errors import InvalidArgumentError
+from modoforge_runtime_common.errors import InvalidArgumentError
 from modoforge_image_generation_moss_image_runtime.manifest import (
     ASPECT_RATIOS,
     CANVAS_MULTIPLE,

@@ -80,10 +80,11 @@ def test_runtime_and_cli_use_canonical_architecture() -> None:
     assert RUNTIME.models_root.name == "image_generation_flux"
     assert RUNTIME.provider_identities() == (("image-generation", "flux"),)
     assert isinstance(cli.build_cli(), RuntimeCLI)
-    for name in ("runtime.py", "param.py", "manifest.py", "cli.py", "device.py", "errors.py"):
+    for name in ("runtime.py", "param.py", "manifest.py", "cli.py", "device.py"):
         assert (PACKAGE / name).is_file()
+    assert not (PACKAGE / "errors.py").exists()
     for name in (
-        "base.py", "components_common.py", "components_flux2.py", "components_flux3.py", "lora.py",
+        "provider.py", "components_common.py", "components_flux2.py", "components_flux3.py", "lora.py",
         "canvas.py", "boxes.py", "weights.py", "request.py",
     ):
         assert (PACKAGE / "providers" / name).is_file()
@@ -453,7 +454,9 @@ def test_models_pull_downloads_what_the_options_select_and_named_components(mode
 def test_models_prefetch_downloads_the_default_options_of_the_default_model(models_root: Path, requested: list) -> None:
     assert cli.main(["models", "prefetch"]) == 0
     assert _downloaded(models_root) == set(CATALOG.select(manifest.DEFAULT_MODEL, {})[1].values())
-    assert cli.main(["models", "prefetch", "--providers", "image-generation:nope"]) == 20
+    with pytest.raises(SystemExit) as exc:
+        cli.main(["models", "prefetch", "--providers", "image-generation:nope"])
+    assert exc.value.code == 2
 
 
 def test_components_are_fetched_from_their_pinned_sources(tmp_path: Path, requested: list) -> None:
@@ -517,3 +520,20 @@ def test_management_commands_run_in_subprocess(tmp_path: Path) -> None:
     assert "model flux3-klein: MISSING transformer-flux3-klein-bf16" in result.stdout
     assert "component prompt_upsampler-flux3-pup-abliterated-bf16: MISSING" in result.stdout
     assert "HF_TOKEN: absent" in result.stdout
+
+
+def test_environment_doctor_checks_dependencies_without_weights(tmp_path, monkeypatch, capsys):
+    from modoforge_image_generation_flux_runtime.providers import provider
+
+    monkeypatch.setenv("MODOFORGE_MODELS_DIR", str(tmp_path))
+    monkeypatch.setattr(provider, "INFERENCE_MODULES", ("json",))
+    monkeypatch.setattr(cli.doctor, "kernel_report", lambda: {
+        "backends": {}, "native": [], "fallback": [], "cuda_capability": None, "version": "test",
+    })
+    assert cli.main(["doctor", "--environment-only"]) == 0
+    out = capsys.readouterr().out
+    assert "provider flux: OK" in out
+    assert "component " not in out and "lora " not in out
+    monkeypatch.setattr(provider, "INFERENCE_MODULES", ("missing_modoforge_test_module",))
+    assert cli.main(["doctor", "--environment-only"]) == 1
+    assert "missing_modoforge_test_module" in capsys.readouterr().out

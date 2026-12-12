@@ -6,7 +6,7 @@ from collections.abc import Mapping
 from functools import partial
 from typing import Any
 
-from modoforge_image_generation_flux_runtime.errors import ProviderExecutionError
+from modoforge_runtime_common.errors import ProviderExecutionError
 from modoforge_image_generation_flux_runtime.manifest import (
     FLUX2_TEXT_ENCODER_OUT_LAYERS,
     component_catalog,

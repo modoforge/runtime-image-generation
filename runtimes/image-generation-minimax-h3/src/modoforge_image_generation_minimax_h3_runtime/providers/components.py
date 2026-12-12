@@ -18,7 +18,7 @@ from modoforge_runtime_common.block_stream import stream_diffusers_model
 from modoforge_runtime_common.lora import LoraCatalog, read_safetensors_header
 from modoforge_runtime_common.phase_residency import PhaseResidency
 
-from modoforge_image_generation_minimax_h3_runtime.errors import (
+from modoforge_runtime_common.errors import (
     InvalidArgumentError,
     MissingDependencyError,
     ProviderExecutionError,

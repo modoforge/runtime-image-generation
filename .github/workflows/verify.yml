@@ -10,31 +10,10 @@ jobs:
         with:
           submodules: true
           persist-credentials: false
-      - name: Verify pinned common and runtime source layout
-        run: |
-          test "$(git config -f .gitmodules --get submodule.runtime-common.url)" = https://github.com/modoforge/runtime-common.git
-          test "$(git ls-tree HEAD runtime-common | cut -d' ' -f1)" = 160000
-          test "$(git rev-parse HEAD:runtime-common)" = "$(git -C runtime-common rev-parse HEAD)"
-          test -z "$(find runtimes -path '*/src/modoforge_runtime_*' -type d -print)"
-          for runtime in runtimes/*/; do
-            for script in "${runtime}"scripts/*.sh; do bash -n "$script"; done
-          done
-      - uses: actions/setup-python@v5
+      - uses: ./runtime-common/.github/actions/verify-runtime-repo
+      - uses: ./runtime-common/.github/actions/test-runtime-sources
         with:
-          python-version: '3.12'
-      - name: Install test dependencies
-        run: python -m pip install pytest numpy fastapi pydantic 'httpx<0.29' httpx2 uvicorn huggingface-hub python-multipart requests pillow pyyaml psutil
-      - name: Run each runtime test suite
-        run: |
-          for runtime in runtimes/*/; do
-            (cd "$runtime" && PYTHONPATH=src:../../runtime-common/src python -m pytest -q tests)
-          done
-      - name: Smoke-test each runtime source install
-        run: |
-          for runtime in runtimes/*/; do
-            dest=$(mktemp -d)
-            python -m venv "$dest/env"
-            "$dest/env/bin/pip" install --no-deps ./runtime-common "$runtime"
-            "$dest/env/bin/python" -I -c 'import modoforge_runtime_protocol, modoforge_runtime_common, modoforge_runtime_server_common'
-            rm -rf "$dest"
-          done
+          test-layout: runtime
+      - uses: ./runtime-common/.github/actions/verify-runtime-install
+        with:
+          dependencies: 'pydantic>=2.8,<3'

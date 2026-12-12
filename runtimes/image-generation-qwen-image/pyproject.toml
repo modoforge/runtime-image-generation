@@ -38,3 +38,30 @@ modoforge-image-generation-qwen-image-runtime = "modoforge_image_generation_qwen
 
 [tool.uv.sources]
 modoforge-runtime-common = { path = "../../runtime-common" }
+
+[tool.modoforge.runtime]
+schema-version = 1
+display-name = "Qwen Image 2.1"
+core-dependencies = ["diffusers", "transformers", "accelerate", "safetensors", "comfy-kitchen", "huggingface-hub"]
+default-python = "3.12"
+profiles = ["cuda"]
+
+[tool.modoforge.runtime.platforms]
+cuda = ["linux"]
+
+[tool.modoforge.runtime.cuda]
+profiles = ["cuda"]
+tags = ["cu126", "cu128", "cu130"]
+default-tag = "cu130"
+
+[tool.modoforge.runtime.extras]
+cuda = ["inference"]
+
+[tool.modoforge.runtime.pytorch]
+default = ["torch==2.13.0", "torchvision==0.28.0"]
+
+[[tool.modoforge.runtime.images]]
+profile = "cuda"
+cuda-tag = "cu130"
+platforms = ["linux/amd64"]
+base = "ghcr.io/modoforge/runtime-base:torch2.13.0-py3.12-cu130"

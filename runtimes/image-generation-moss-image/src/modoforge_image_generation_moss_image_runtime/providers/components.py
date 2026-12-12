@@ -29,7 +29,7 @@ from modoforge_runtime_common.memory_env import MemoryEnvironment
 from modoforge_runtime_common.memory_plan import fitting_tile
 from modoforge_runtime_common.phase_residency import PhaseResidency
 
-from modoforge_image_generation_moss_image_runtime.errors import (
+from modoforge_runtime_common.errors import (
     MissingDependencyError,
     ProviderExecutionError,
 )

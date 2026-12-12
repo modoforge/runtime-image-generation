@@ -38,7 +38,7 @@ def build_cli() -> RuntimeCLI:
         run=server.run,
         help="run the persistent image generation service",
     )
-    cli.register_doctor(doctor.CHECKS)
+    cli.register_doctor(doctor.CHECKS, environment_checks=doctor.ENVIRONMENT_CHECKS)
     cli.register_manifest_provider()
     cli.register_manifest_install()
     cli.register_providers_list()

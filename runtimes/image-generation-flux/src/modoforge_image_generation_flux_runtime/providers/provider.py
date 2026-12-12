@@ -1,4 +1,4 @@
-"""Provider and shared engine for the FLUX.2 [klein] and FLUX 3 Image Klein models.
+"""Provider and engine for the FLUX.2 [klein] and FLUX 3 Image Klein models.
 
 One provider over every model; the model's ``family`` selects the engine (component
 store + sampler contract) and its ``distilled`` flag fixes the sampler inside that family.
@@ -6,15 +6,16 @@ store + sampler contract) and its ``distilled`` flag fixes the sampler inside th
 
 from __future__ import annotations
 
-import importlib.util
 from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
 
-from modoforge_image_generation_flux_runtime.errors import (
-    InvalidArgumentError,
-    MissingDependencyError,
+from modoforge_runtime_common.component_engine import (
+    ComponentEngineBase,
+    check_component_runtime_health,
+    validate_seed,
 )
+from modoforge_runtime_common.errors import InvalidArgumentError
 from modoforge_image_generation_flux_runtime.manifest import (
     FAMILY_FLUX2,
     FLUX2_BASE_DEFAULT_GUIDANCE,
@@ -125,15 +126,13 @@ class FluxProvider:
         store_class = Flux2KleinComponentStore if family == FAMILY_FLUX2 else Flux3KleinComponentStore
         return store_class(models_root=RUNTIME.models_root, catalog=lora_catalog())
 
-    def health_check(self) -> tuple[bool, str]:
-        missing = [name for name in INFERENCE_MODULES if importlib.util.find_spec(name) is None]
-        if missing:
-            return False, f"missing: {', '.join(missing)}"
-        catalog = component_catalog(RUNTIME.models_root)
-        ready = [model_id for model_id in MODELS_BY_ID if catalog.model_ready(model_id)]
-        if not ready:
-            return False, "no model has its weights; run `models pull --model <model>`"
-        return True, f"models ready: {', '.join(ready)}"
+    def health_check(self, *, environment_only: bool = False) -> tuple[bool, str]:
+        return check_component_runtime_health(
+            INFERENCE_MODULES,
+            environment_only=environment_only,
+            catalog=component_catalog(RUNTIME.models_root),
+            model_ids=MODELS_BY_ID,
+        )
 
     # Sampler contract -------------------------------------------------------------------
 
@@ -242,7 +241,7 @@ def _resolve_flux3_sampler(
     return steps, scale
 
 
-class FluxEngine:
+class FluxEngine(ComponentEngineBase):
     """A model's selected components preloaded with composable LoRAs, shared by CLI and Server."""
 
     def __init__(
@@ -257,41 +256,20 @@ class FluxEngine:
         store: FluxComponentStore,
         shared_gpu_memory: int = 0,
     ) -> None:
-        # The options as completed by the model's defaults, and the components they select by role.
-        self.component_options, self.components = component_catalog(RUNTIME.models_root).select(model, component_options)
+        super().__init__(
+            provider=provider, model=model, component_options=component_options, device=device,
+            memory_plan=memory_plan, loras=loras, store=store, shared_gpu_memory=shared_gpu_memory,
+        )
         spec = MODELS_BY_ID[model]
-        self.provider = provider
-        self.model = model
         self.family = str(spec["family"])
         self.workflow = str(spec["workflow"])
         self.distilled = bool(spec["distilled"])
-        self.device = device
-        self.memory_plan = memory_plan
-        self.shared_gpu_memory = shared_gpu_memory
-        self.loras = loras
-        self.store = store
-        self.placement: dict[str, Any] = {}
-        self.preloaded = False
-        self.closed = False
 
-    @property
-    def dtype_name(self) -> str:
-        return "bfloat16"
+    def _component_catalog(self) -> Any:
+        return component_catalog(RUNTIME.models_root)
 
-    def preload(self) -> None:
-        component_catalog(RUNTIME.models_root).require(self.model, self.components.values())
-        self._check_loras(self.loras)
-        self.store.load_components(
-            model=self.model, components=self.components, device=self.device, memory_plan=self.memory_plan,
-            shared_gpu_memory=self.shared_gpu_memory,
-        )
-        self.store.attach_loras(self.loras)
-        self.placement = self.store.plan_placement()
-        self.preloaded = True
-
-    def warm(self) -> None:
-        """Load the transformer ahead of the first request; a single generation loads each component on first use."""
-        self.store.warm()
+    def _check_lora_compatibility(self, *, record: Any, analysis: Mapping[str, Any]) -> None:
+        check_model_compatibility(record=record, analysis=analysis, workflow=self.workflow)
 
     def generate(
         self,
@@ -310,8 +288,7 @@ class FluxEngine:
         guidance_scale: float | None = None,
         loras: tuple[Any, ...] | None = None,
     ) -> dict[str, Any]:
-        if not self.preloaded:
-            raise InvalidArgumentError("engine is not preloaded", reason="engine_not_ready")
+        self._require_preloaded()
         request = self.build_request(
             prompt=prompt, output=output, references=references, boxes=boxes, negative_prompt=negative_prompt,
             height=height, width=width, aspect_ratio=aspect_ratio, resolution_tier=resolution_tier,
@@ -385,15 +362,8 @@ class FluxEngine:
             num_inference_steps=num_inference_steps, guidance_scale=guidance_scale,
             boxes=parsed_boxes, prompt_enhancer=self.component_options["prompt_enhancer"],
         )
-        selections = parse_lora_selections(loras) if loras is not None else self.loras
-        unknown = sorted({selection.id for selection in selections} - {selection.id for selection in self.loras})
-        if unknown:
-            raise InvalidArgumentError(
-                f"LoRAs {unknown} were not preloaded; restart with --lora to add them",
-                reason="lora_not_preloaded",
-            )
-        if seed is not None and seed < 0:
-            raise InvalidArgumentError("seed must be non-negative", reason="seed_invalid")
+        selections = self._resolve_request_loras(loras, parse_lora_selections)
+        validate_seed(seed)
         return FluxGenerationRequest(
             prompt=prompt,
             output=Path(output),
@@ -407,31 +377,6 @@ class FluxEngine:
             boxes=parsed_boxes,
             loras=selections,
         )
-
-    def close(self) -> None:
-        if self.closed:
-            return
-        self.closed = True
-        self.store.close()
-
-    def _check_loras(self, selections: tuple[LoraSelection, ...]) -> None:
-        catalog = self.store.catalog
-        for selection in selections:
-            record, _status = catalog.record(selection.id)
-            if record.role != "composable":
-                raise InvalidArgumentError(
-                    f"LoRA {selection.id!r} has role {record.role!r}; only composable LoRAs can be selected with --lora",
-                    reason="lora_role_invalid",
-                )
-            if not catalog.downloaded(record):
-                raise MissingDependencyError(
-                    f"LoRA {selection.id!r} is not downloaded; run `loras pull --id {selection.id}`",
-                    reason="lora_not_downloaded",
-                )
-            marker = catalog.marker(record.id) or {}
-            check_model_compatibility(
-                record=record, analysis=marker.get("analysis") or {}, workflow=self.workflow,
-            )
 
 
 __all__ = ["FluxEngine", "FluxProvider", "INFERENCE_MODULES"]

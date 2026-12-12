@@ -58,19 +58,20 @@ def check_memory_plans(_args: argparse.Namespace) -> int:
     return check_plan_requirements(f"model {DEFAULT_MODEL}", MODELS_BY_ID[DEFAULT_MODEL]["memory"])
 
 
-def check_providers(_args: argparse.Namespace) -> int:
+def check_providers(args: argparse.Namespace) -> int:
     result = 0
     for name in PROVIDER_NAMES:
-        ok, message = get_moss_image_provider(name).health_check()
+        ok, message = get_moss_image_provider(name).health_check(environment_only=args.environment_only)
         print(f"provider {name}: {'OK' if ok else 'MISSING'} ({message})")
         if not ok:
             result = 1
     return result
 
 
+ENVIRONMENT_CHECKS = (check_runtime, check_quant_kernels, check_providers)
 CHECKS = (
     check_runtime, check_models, check_loras, check_quant_kernels, check_memory, check_memory_plans, check_providers,
 )
 
 
-__all__ = ["CHECKS"]
+__all__ = ["CHECKS", "ENVIRONMENT_CHECKS"]

@@ -13,7 +13,7 @@ import re
 from collections.abc import Mapping, Sequence
 from typing import Any
 
-from modoforge_image_generation_flux_runtime.errors import InvalidArgumentError
+from modoforge_runtime_common.errors import InvalidArgumentError
 from modoforge_image_generation_flux_runtime.manifest import MAX_BOXES
 
 _ID_PATTERN = re.compile(r"^[A-Za-z][A-Za-z0-9_]*$")

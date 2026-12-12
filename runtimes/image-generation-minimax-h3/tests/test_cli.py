@@ -64,10 +64,11 @@ def test_runtime_and_cli_use_canonical_architecture() -> None:
     assert RUNTIME.models_root.name == "image_generation_minimax_h3"
     assert RUNTIME.provider_identities() == (("image-generation", "minimax-h3-image"),)
     assert isinstance(cli.build_cli(), RuntimeCLI)
-    for name in ("runtime.py", "param.py", "manifest.py", "cli.py", "device.py", "errors.py"):
+    for name in ("runtime.py", "param.py", "manifest.py", "cli.py", "device.py"):
         assert (PACKAGE / name).is_file()
+    assert not (PACKAGE / "errors.py").exists()
     for name in (
-        "base.py", "components.py", "lora.py", "canvas.py", "weights.py", "request.py",
+        "provider.py", "components.py", "lora.py", "canvas.py", "weights.py", "request.py",
         "curve_transformer.py", "feed_forward.py",
     ):
         assert (PACKAGE / "providers" / name).is_file()
@@ -118,9 +119,8 @@ def test_runtime_uses_the_local_shared_package() -> None:
     assert project["project"]["scripts"] == {
         "modoforge-image-generation-minimax-h3-runtime": "modoforge_image_generation_minimax_h3_runtime.cli:main",
     }
-    installer = (RUNTIME_DIR / "scripts" / "install.sh").read_text(encoding="utf-8")
-    assert 'RUNTIME_NAME="image-generation-minimax-h3"' in installer and "RUNTIME_CUDA_TAGS=(cu130)" in installer
-    assert project["project"]["requires-python"] == ">=3.12,<3.13" and 'RUNTIME_PYTHON_MIN="3.12"' in installer
+    assert project["tool"]["modoforge"]["runtime"]["cuda"]["tags"] == ["cu130"]
+    assert project["project"]["requires-python"] == ">=3.12,<3.13"
 
 
 def test_manifest_models_and_component_options_are_consistent() -> None:
@@ -395,7 +395,9 @@ def test_models_pull_and_prefetch_download_what_the_options_select(models_root: 
     assert cli.main(["models", "pull", "--model", "nope"]) == 20
     assert cli.main(["models", "pull", "--text-encoder-precision", "nvfp4"]) == 20
     assert cli.main(["models", "pull", "--model", "minimax-h3-image", "--model-precision", "int8"]) == 20
-    assert cli.main(["models", "prefetch", "--model", "nope"]) == 20
+    with pytest.raises(SystemExit) as exc:
+        cli.main(["models", "prefetch", "--model", "nope"])
+    assert exc.value.code == 2
     assert len(requested) == count + 1
 
 

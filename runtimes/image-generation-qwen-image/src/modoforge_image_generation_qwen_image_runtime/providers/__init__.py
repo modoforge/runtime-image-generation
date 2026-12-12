@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from modoforge_image_generation_qwen_image_runtime.errors import InvalidArgumentError
+from modoforge_runtime_common.errors import InvalidArgumentError
 from modoforge_image_generation_qwen_image_runtime.manifest import PROVIDER
-from modoforge_image_generation_qwen_image_runtime.providers.base import (
+from modoforge_image_generation_qwen_image_runtime.providers.provider import (
     QwenImage21Provider,
     QwenImageEngine,
 )

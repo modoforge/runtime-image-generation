@@ -1,0 +1,65 @@
+name: Build runtime image
+
+on:
+  workflow_dispatch:
+    inputs:
+      runtime:
+        description: Runtime directory name
+        required: true
+        type: string
+      profile:
+        description: Image profile declared in the runtime pyproject.toml
+        required: true
+        type: string
+      cuda_tag:
+        description: CUDA tag when selecting a specific variant
+        required: false
+        type: string
+      platform:
+        description: Linux platform (leave empty to publish all declared platforms)
+        required: false
+        type: string
+      publish:
+        description: Publish the verified image to GHCR from main
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: ${{ !inputs.publish }}
+    runs-on: ubuntu-latest
+    steps: &image_steps
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+          persist-credentials: false
+      - uses: ./runtime-common/.github/actions/build-runtime-image
+        id: build
+        with:
+          runtime: ${{ inputs.runtime }}
+          profile: ${{ inputs.profile }}
+          cuda-tag: ${{ inputs.cuda_tag }}
+          platform: ${{ inputs.platform }}
+          publish: ${{ inputs.publish }}
+      - uses: ./runtime-common/.github/actions/verify-runtime-image
+        with:
+          image-info: ${{ steps.build.outputs.image-info }}
+      - uses: ./runtime-common/.github/actions/publish-runtime-image
+        if: inputs.publish && github.ref == 'refs/heads/main'
+        with:
+          image-info: ${{ steps.build.outputs.image-info }}
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+  publish:
+    if: inputs.publish && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    concurrency:
+      group: publish-${{ inputs.runtime }}-${{ inputs.profile }}
+      cancel-in-progress: false
+    steps: *image_steps
