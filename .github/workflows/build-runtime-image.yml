@@ -32,7 +32,7 @@ jobs:
     if: ${{ !inputs.publish }}
     runs-on: ubuntu-latest
     steps: &image_steps
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           submodules: true
           persist-credentials: false

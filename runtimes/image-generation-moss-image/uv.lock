@@ -530,7 +530,6 @@ name = "modoforge-image-generation-moss-image-runtime"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
-    { name = "comfy-kitchen" },
     { name = "fastapi" },
     { name = "huggingface-hub" },
     { name = "modoforge-runtime-common" },
@@ -541,6 +540,7 @@ dependencies = [
 [package.optional-dependencies]
 inference = [
     { name = "accelerate" },
+    { name = "comfy-kitchen" },
     { name = "diffusers" },
     { name = "peft" },
     { name = "pillow" },
@@ -556,7 +556,7 @@ test = [
 [package.metadata]
 requires-dist = [
     { name = "accelerate", marker = "extra == 'inference'", specifier = ">=1.10" },
-    { name = "comfy-kitchen", specifier = "==0.2.42" },
+    { name = "comfy-kitchen", marker = "extra == 'inference'", specifier = "==0.2.42" },
     { name = "diffusers", marker = "extra == 'inference'", specifier = "==0.43.0" },
     { name = "fastapi", specifier = ">=0.115,<1" },
     { name = "httpx", marker = "extra == 'test'", specifier = ">=0.27" },

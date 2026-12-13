@@ -363,11 +363,10 @@ def test_install_script_declares_cu130_and_launchers() -> None:
     assert subprocess.run(["bash", "-n", str(script)], check=False, capture_output=True).returncode == 0
     assert subprocess.run(["bash", "-n", str(deps_script)], check=False, capture_output=True).returncode == 0
     assert "import comfy_kitchen" in check_py.read_text(encoding="utf-8")
-    pyproject = (PACKAGE.parents[1] / "pyproject.toml").read_text(encoding="utf-8")
-    cuda = tomllib.loads(pyproject)["tool"]["modoforge"]["runtime"]["cuda"]
+    config = tomllib.loads((PACKAGE.parents[1] / "pyproject.toml").read_text(encoding="utf-8"))
+    cuda = config["tool"]["modoforge"]["runtime"]["cuda"]
     assert cuda["default-tag"] == "cu130" and cuda["tags"] == ["cu130"]
-    dependencies = pyproject.split("[project.optional-dependencies]")[0]
-    assert '"comfy-kitchen==0.2.42"' in dependencies
+    assert "comfy-kitchen==0.2.42" in config["project"]["optional-dependencies"]["inference"]
 
 
 def test_management_commands_run_in_subprocess(tmp_path: Path) -> None:
